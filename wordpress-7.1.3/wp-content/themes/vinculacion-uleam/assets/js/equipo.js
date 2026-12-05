@@ -5,8 +5,13 @@
     if (!pista || !pista.children.length) return;
     var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var originales = Array.prototype.slice.call(pista.children);
-    originales.forEach(function (n) { var c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('[tabindex]').forEach(function (t) { t.removeAttribute('tabindex'); }); pista.appendChild(c); });
+    var clonar = function () { originales.forEach(function (n) { var c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('[tabindex], a').forEach(function (t) { t.setAttribute('tabindex', '-1'); }); pista.appendChild(c); }); };
     var vuelta = function () { return pista.children[originales.length].offsetLeft - pista.children[0].offsetLeft; };
+    // Con pocas personas en pantalla ancha una sola copia no basta: se copia hasta que se pueda recorrer una vuelta entera.
+    var rellenar = function () { var v = vuelta(), max = 20; while (v > 0 && max-- && pista.scrollWidth - pista.clientWidth < v + 2) clonar(); };
+    clonar();
+    rellenar();
+    window.addEventListener('resize', rellenar);
     var normalizar = function () { var v = vuelta(); if (v > 0 && pista.scrollLeft >= v) pista.scrollLeft -= v; };
     var paso = function (dir) {
       var w = originales[0].getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap || 24);

@@ -1,14 +1,16 @@
 <?php
 // Administración de los slides del hero: caja "Diseño del slide" (foto de fondo, imagen de frente, tono azul, lado de la tarjeta)
 // y lista con vista previa y orden por arrastre. Lo que se guarda se aplica en index.php y assets/css/22-hero-variantes.css.
-// Meta: frente_id (PNG de frente), tono ('' automático, 0 sin tono, 1 suave, 2 intenso), lado ('' alterna, der, izq). Fondo = imagen destacada.
+// Meta: frente_id (PNG de frente), tono (0 sin color, por defecto; 1 azul institucional), sin_texto (1 oculta la tarjeta), lado ('' alterna, der, izq). Fondo = imagen destacada.
 
 const SLIDE_TONOS = array(
-	''  => array( 'Automático', 'Azul suave si hay imagen de frente; sin tono si no' ),
-	'0' => array( 'Sin tono', 'La foto se ve con sus colores' ),
-	'1' => array( 'Azul suave', 'Resalta un poco la imagen de frente' ),
-	'2' => array( 'Azul intenso', 'Fondo casi monocromo azul' ),
+	'0' => array( 'Sin color', 'La foto se ve con sus colores originales (así empieza cada slide)' ),
+	'1' => array( 'Con color azul institucional', 'La foto queda en dos tonos de azul y la tarjeta translúcida' ),
 );
+// Cualquier valor que no sea '1' (vacío o de versiones anteriores) es "sin color".
+function slide_tono( $id ) {
+	return '1' === get_post_meta( $id, 'tono', true ) ? '1' : '0';
+}
 const SLIDE_LADOS = array(
 	''    => array( 'Alternar', 'Derecha, izquierda, derecha… según el orden' ),
 	'der' => array( 'Tarjeta a la derecha', 'La imagen queda a la izquierda' ),
@@ -47,8 +49,10 @@ add_action( 'add_meta_boxes_slide', function () {
 		slide_selector( 'fondo_id', 'Foto de fondo', 'dashicons-format-image', $fondo, 'Foto horizontal, de 1600 px o más de ancho. Va detrás de todo.' );
 		slide_selector( 'frente_id', 'Imagen de frente (sin fondo)', 'dashicons-groups', $fr, 'PNG con transparencia: personas, logo o figuras. Va delante de la foto de fondo.', true );
 		echo '</div>';
-		echo '<h4 class="us-t"><span class="dashicons dashicons-admin-appearance"></span> Tono azul del fondo</h4>';
-		slide_opciones( 'tono', SLIDE_TONOS, (string) get_post_meta( $post->ID, 'tono', true ), 'us-tono' );
+		echo '<h4 class="us-t"><span class="dashicons dashicons-admin-appearance"></span> Color del fondo</h4>';
+		slide_opciones( 'tono', SLIDE_TONOS, slide_tono( $post->ID ), 'us-tono' );
+		echo '<h4 class="us-t"><span class="dashicons dashicons-editor-textcolor"></span> Tarjeta de texto</h4>';
+		echo '<p><label><input type="checkbox" name="con_texto" value="1"' . checked( ! get_post_meta( $post->ID, 'sin_texto', true ), true, false ) . '> Mostrar la tarjeta con el texto (etiqueta, título, párrafo y botón). Si la quitas, se ven solo las imágenes.</label></p>';
 		echo '<h4 class="us-t"><span class="dashicons dashicons-align-pull-left"></span> Posición de la tarjeta</h4>';
 		slide_opciones( 'lado', SLIDE_LADOS, (string) get_post_meta( $post->ID, 'lado', true ), 'us-lado' );
 		echo '<p class="description">El orden de los slides se cambia arrastrándolos en <a href="' . esc_url( admin_url( 'edit.php?post_type=slide' ) ) . '">la lista de slides</a>.</p>';
@@ -65,7 +69,8 @@ add_action( 'save_post_slide', function ( $id ) {
 	$fr = absint( $_POST['frente_id'] ?? 0 );
 	update_post_meta( $id, 'frente_id', wp_attachment_is_image( $fr ) ? $fr : 0 );
 	$tono = sanitize_text_field( wp_unslash( $_POST['tono'] ?? '' ) );
-	update_post_meta( $id, 'tono', isset( SLIDE_TONOS[ $tono ] ) ? $tono : '' );
+	update_post_meta( $id, 'tono', '1' === $tono ? '1' : '0' );
+	update_post_meta( $id, 'sin_texto', empty( $_POST['con_texto'] ) ? 1 : 0 );
 	$lado = sanitize_key( wp_unslash( $_POST['lado'] ?? '' ) );
 	update_post_meta( $id, 'lado', isset( SLIDE_LADOS[ $lado ] ) ? $lado : '' );
 } );
@@ -102,9 +107,9 @@ add_action( 'manage_slide_posts_custom_column', function ( $col, $id ) {
 		$bg = get_the_post_thumbnail_url( $id, 'medium' );
 		echo '<span class="us-mini-vista">' . ( $bg ? '<img src="' . esc_url( $bg ) . '" alt="">' : '' ) . ( $f ? wp_get_attachment_image( $f, 'medium', false, array( 'class' => 'us-mini-frente' ) ) : '' ) . '</span>';
 	} elseif ( 'ajustes' === $col ) {
-		$t = (string) get_post_meta( $id, 'tono', true );
+		$t = slide_tono( $id );
 		$l = (string) get_post_meta( $id, 'lado', true );
-		echo '<span class="us-chip">' . esc_html( SLIDE_TONOS[ $t ][0] ?? SLIDE_TONOS[''][0] ) . '</span> <span class="us-chip">' . esc_html( SLIDE_LADOS[ $l ][0] ?? SLIDE_LADOS[''][0] ) . '</span> ' . ( get_post_meta( $id, 'frente_id', true ) ? '<span class="us-chip us-chip-on">Con imagen de frente</span>' : '' );
+		echo '<span class="us-chip">' . esc_html( SLIDE_TONOS[ $t ][0] ) . '</span> <span class="us-chip">' . esc_html( SLIDE_LADOS[ $l ][0] ?? SLIDE_LADOS[''][0] ) . '</span> ' . ( get_post_meta( $id, 'frente_id', true ) ? '<span class="us-chip us-chip-on">Con imagen de frente</span>' : '' ) . ( get_post_meta( $id, 'sin_texto', true ) ? ' <span class="us-chip">Sin texto</span>' : '' );
 	}
 }, 10, 2 );
 add_action( 'admin_notices', function () {

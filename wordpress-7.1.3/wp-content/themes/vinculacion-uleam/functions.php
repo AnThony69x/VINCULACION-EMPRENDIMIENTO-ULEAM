@@ -224,10 +224,14 @@ require get_template_directory() . "/inc/enlaces.php";
 
 // Carrusel del personal con autoridad destacada ([equipo]).
 require get_template_directory() . "/inc/equipo.php";
+require get_template_directory() . "/inc/slide-duotono.php";
+require get_template_directory() . "/inc/archivos-lista.php";
+require get_template_directory() . "/inc/pestanas.php";
 // Estantes de la biblioteca de archivos ([biblioteca]).
 require get_template_directory() . "/inc/biblioteca.php";
 // Tarjetas de acceso rápido ([accesos]).
 require get_template_directory() . "/inc/accesos.php";
+require get_template_directory() . "/inc/sistemas-modal.php";
 
 require get_template_directory() . "/inc/slide-admin.php";
 

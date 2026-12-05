@@ -5,6 +5,10 @@
   --rojo:#DB1D1F; --rojo-osc:#B11719; --rojo-claro:#FF0000; --rojo-cl:#fdecec; /* tinte claro del rojo: baldosa de los iconos de archivo */
   --azul-cl:#e6f0f8; /* tinte claro derivado del azul principal, solo para fondos */
   --azul-cl-2:#d3e7fa; /* extremo más saturado del tinte, para degradados de baldosas */
+  --verde:#1e7a46; --verde-cl:#e7f4ec; --naranja:#b45309; --naranja-cl:#fdf0e0; /* solo iconos de formato: Excel e imágenes */
+  --azul-velo:#3a5a96; /* velo del banner en tono azul institucional (calibrado con el sitio de Calidad) */
+  --azul-sombra:#001230; /* sombra del banner */
+  --azul-panel:rgba(0,34,88,.66); /* tarjeta del banner en azul institucional */
   --azul-noche:#07235c; --azul-rey:#0b3d9e; /* tonos profundos derivados para bandas oscuras (barra, banners, pie) */
   --grad-azul:linear-gradient(110deg,var(--azul-noche),var(--azul-rey));
   --texto:#1e2a44; --gris:#5f6b85; --linea:#e3e9f5; --fondo:#f4f7fc; --blanco:#fff;

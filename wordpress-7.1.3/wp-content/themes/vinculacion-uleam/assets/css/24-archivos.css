@@ -1,0 +1,21 @@
+/* Filas de documento dentro de las páginas (inc/archivos-lista.php). Reutiliza .doc-fila y .arch. */
+.pagina-cont ul:has(>.fila-arch),.obj-sec details ul:has(>.fila-arch){display:grid;gap:10px;columns:auto;margin:0 0 var(--e2);padding:var(--e2);list-style:none;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra)}
+.obj-sec details ul:has(>.fila-arch){border-width:1px 0 0;border-radius:0;box-shadow:none;margin:0}
+.pagina-cont li.fila-arch{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border:1px solid var(--linea);border-radius:12px}
+.fila-arch .doc-t{flex:1;min-width:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.fila-arch .doc-t>span{display:block}
+.fila-arch .doc-acciones{display:flex;gap:8px}
+.pagina-cont li.fila-arch .doc-acciones a.btn{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;text-decoration:none}
+.pagina-cont li.fila-arch .doc-acciones a.doc-ver{background:var(--azul-cl);color:var(--azul);border:1px solid var(--azul-claro)}
+.pagina-cont li.fila-arch .doc-acciones a.doc-bajar{background:var(--blanco);color:var(--azul);border:1px solid var(--linea)}
+.pagina-cont li.fila-arch .doc-acciones a.btn:hover{background:var(--azul);color:var(--blanco);border-color:var(--azul);transform:none;box-shadow:none}
+.fila-arch.pendiente .doc-t{color:var(--gris)}
+.fila-arch.pendiente .arch{filter:grayscale(1);opacity:.55}
+/* Color del icono según el formato, en todas las listas de documentos */
+.arch[data-ext="PDF"],.doc-fila .arch[data-ext="PDF"]{background:var(--rojo-cl);color:var(--rojo)}
+.arch[data-ext="DOC"],.doc-fila .arch[data-ext="DOC"]{background:var(--azul-cl);color:var(--azul-medio)}
+.arch[data-ext="XLS"],.doc-fila .arch[data-ext="XLS"]{background:var(--verde-cl);color:var(--verde)}
+.arch[data-ext="JPG"],.arch[data-ext="PNG"],.arch[data-ext="IMG"],.doc-fila .arch[data-ext="JPG"],.doc-fila .arch[data-ext="PNG"],.doc-fila .arch[data-ext="IMG"]{background:var(--naranja-cl);color:var(--naranja)}
+/* Word, Excel y comprimidos no se abren en el navegador: solo Descargar */
+.doc-fila .arch:is([data-ext="DOC"],[data-ext="XLS"],[data-ext="PPT"],[data-ext="ZIP"])~.doc-acciones a.doc-ver.btn.pq{display:none}
+@media(max-width:760px){.pagina-cont li.fila-arch{flex-wrap:wrap}.pagina-cont li.fila-arch .doc-acciones{flex:0 0 100%;box-sizing:border-box;min-width:0;margin:0;padding:0;justify-content:flex-end}}

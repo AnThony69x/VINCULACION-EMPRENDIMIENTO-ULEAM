@@ -2,12 +2,19 @@
 // Ayudas de administración: panel de inicio con botones, aviso claro al editar páginas con contenido automático
 // y columna "Qué muestra" en la lista de páginas.
 
+// Pantalla de menús abierta directamente en el menú de esa ubicación.
+function uleam_menu_admin( $ubicacion ) {
+	$id = (int) ( get_nav_menu_locations()[ $ubicacion ] ?? 0 );
+	return 'nav-menus.php' . ( $id ? '?action=edit&menu=' . $id : '' );
+}
+
 // Shortcode → qué es y dónde se cambia su contenido (todo editable sin código).
 function uleam_guia_bloques() {
-	$doc = array( 'Documentos del Consejo', 'Esta lista se arma sola con los documentos subidos. Para agregar uno, súbalo desde Documentos.', array( 'Subir un documento' => 'post-new.php?post_type=documento', 'Subir varios' => 'edit.php?post_type=documento&page=doc-varios', 'Ver todos' => 'edit.php?post_type=documento' ) );
+	$doc = array( 'Documentos', 'Esta lista se arma sola con los documentos subidos. Para agregar uno, súbalo desde Documentos.', array( 'Subir un documento' => 'post-new.php?post_type=documento', 'Subir varios' => 'edit.php?post_type=documento&page=doc-varios', 'Ver todos' => 'edit.php?post_type=documento' ) );
 	$per = array( 'Equipo de personal', 'Se arma solo con las personas registradas. Agregue o edite personas desde Personal.', array( 'Añadir persona' => 'post-new.php?post_type=persona', 'Ver personal' => 'edit.php?post_type=persona' ) );
-	$apa = array( 'Contenido automático', 'Los textos de esta sección se cambian en Apariencia → Personalizar (no en esta página).', array( 'Abrir el personalizador' => 'customize.php' ) );
-	return array( 'consejo' => $doc, 'organigrama' => $per, 'equipo' => $per, 'horario' => $apa, 'accesos' => $apa, 'biblioteca' => $apa, 'enlaces' => array( 'Tarjetas de enlaces', 'Las tarjetas salen del menú elegido. Cámbielas en Apariencia → Menús.', array( 'Editar menús' => 'nav-menus.php' ) ) );
+	$hor = array( 'Horario y contacto', 'El horario, correo y ubicación se cambian en Apariencia → Personalizar → Horario de atención.', array( 'Editar el horario' => 'customize.php?autofocus[section]=uleam_horario' ) );
+	$acc = array( 'Accesos rápidos', 'Las tarjetas salen del menú «Accesos rápidos». Cámbielas en Apariencia → Menús.', array( 'Editar los accesos' => uleam_menu_admin( 'accesos' ) ) );
+	return array( 'consejo' => $doc, 'organigrama' => $per, 'equipo' => $per, 'horario' => $hor, 'accesos' => $acc, 'biblioteca' => $doc, 'pestanas' => array( 'Página con pestañas', 'Cada pestaña es una página aparte (su título, extracto y contenido). Edítela desde Páginas.', array( 'Ver páginas' => 'edit.php?post_type=page' ) ), 'enlaces' => array( 'Tarjetas de enlaces', 'Las tarjetas salen del menú elegido. Cámbielas en Apariencia → Menús.', array( 'Editar menús' => 'nav-menus.php' ) ) );
 }
 
 function uleam_guia_de( $contenido ) {
@@ -78,7 +85,9 @@ add_action( 'wp_dashboard_setup', function () {
 			array( 'Subir varios documentos', 'Muchos archivos de una vez', 'edit.php?post_type=documento&page=doc-varios' ),
 			array( 'Editar una página', 'Cambiar textos e imágenes', 'edit.php?post_type=page' ),
 			array( 'Personal', 'Añadir o editar personas', 'edit.php?post_type=persona' ),
-			array( 'Horario y datos de contacto', 'Apariencia → Personalizar', 'customize.php' ),
+			array( 'Horario y datos de contacto', 'Hora, correo y ubicación', 'customize.php?autofocus[section]=uleam_horario' ),
+			array( 'Menú del sitio', 'Opciones y submenús de arriba', uleam_menu_admin( 'principal' ) ),
+			array( 'Accesos rápidos', 'Tarjetas de la portada', uleam_menu_admin( 'accesos' ) ),
 			array( 'Imágenes del inicio', 'Slides de la portada', 'edit.php?post_type=slide' ),
 		);
 		echo '<div class="dx-inicio">';

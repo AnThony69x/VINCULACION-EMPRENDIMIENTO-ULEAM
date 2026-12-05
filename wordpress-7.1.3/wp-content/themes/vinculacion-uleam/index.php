@@ -13,13 +13,16 @@ $slides = new WP_Query( array( 'post_type' => 'slide', 'orderby' => 'menu_order'
     $frente = (int) get_post_meta( get_the_ID(), 'frente_id', true );
     $lado   = get_post_meta( get_the_ID(), 'lado', true );
     $lado   = in_array( $lado, array( 'der', 'izq' ), true ) ? $lado : ( 0 === $n % 2 ? 'der' : 'izq' );
-    $tono   = get_post_meta( get_the_ID(), 'tono', true );
-    $tono   = in_array( (string) $tono, array( '0', '1', '2' ), true ) ? $tono : ( $frente ? '1' : '0' );
+    $tono   = slide_tono( get_the_ID() );
     ++$n;
+    $duo = '1' === $tono ? uleam_duotono( get_post_thumbnail_id() ) : '';
     ?>
-    <div class="slide lado-<?php echo esc_attr( $lado ); ?> tono-<?php echo esc_attr( $tono ); ?><?php echo $frente ? ' con-frente' : ''; ?>">
-      <?php the_post_thumbnail( 'full', array( 'alt' => '' ) ); ?>
+    <div class="slide lado-<?php echo esc_attr( $lado ); ?> tono-<?php echo esc_attr( $tono ); ?><?php echo $frente ? ' con-frente' : ''; ?><?php echo $duo ? ' duo' : ''; ?>">
+      <?php if ( $duo ) : ?><img src="<?php echo esc_url( $duo ); ?>" alt=""><?php else : the_post_thumbnail( 'full', array( 'alt' => '' ) ); endif; ?>
       <?php if ( $frente ) { echo wp_get_attachment_image( $frente, 'full', false, array( 'class' => 'frente', 'alt' => '' ) ); } ?>
+      <?php if ( get_post_meta( get_the_ID(), 'sin_texto', true ) ) : ?>
+      <h1 class="sr"><?php the_title(); ?></h1>
+      <?php else : ?>
       <div class="wrap">
         <div class="tarjeta">
           <?php if ( $e = get_post_meta( get_the_ID(), 'etiqueta', true ) ) : ?><span class="etiq"><?php echo esc_html( $e ); ?></span><?php endif; ?>
@@ -31,6 +34,7 @@ $slides = new WP_Query( array( 'post_type' => 'slide', 'orderby' => 'menu_order'
           <?php endif; ?>
         </div>
       </div>
+      <?php endif; ?>
     </div>
   <?php endwhile; wp_reset_postdata(); ?>
   </div>

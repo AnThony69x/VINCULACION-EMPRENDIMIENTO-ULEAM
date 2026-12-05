@@ -29,6 +29,9 @@
 .oc-tx small{font-size:12px;line-height:1.3;font-weight:600;color:var(--area-dark)}
 /* Tarjeta principal, centrada, con conector hacia el nivel 2 */
 .oc-uno{margin-top:10px}
+.oc-mail{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;max-width:100%;font-size:12px;color:var(--azul-medio);overflow-wrap:anywhere}
+.oc-mail:hover span{text-decoration:underline}
+.oc-main .oc-mail{color:#fff;font-size:13px}
 .oc-main{width:320px;background:linear-gradient(145deg,#DB2777,#831843);border:0;border-top:4px solid #F9A8D4;box-shadow:0 18px 40px rgba(131,24,67,.35);overflow:visible}
 .oc-main .oc-av{border-bottom-color:#F9A8D4;border-radius:10px 10px 0 0}
 .oc-main .oc-ini{background:linear-gradient(135deg,#46A4FF,#0B5C8E);font-size:84px}

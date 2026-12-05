@@ -2,20 +2,23 @@
 .slide.lado-izq .wrap{justify-content:flex-start}
 .slide.lado-izq::before{background:linear-gradient(270deg,rgba(6,64,107,.15),rgba(6,64,107,.55))}
 
-/* Tono azul del fondo: la foto pierde color y el azul resalta la imagen de frente */
-.slide.tono-1>img:not(.frente){filter:grayscale(.6) contrast(1.08) saturate(1.2)}
-.slide.tono-1::before{background:color-mix(in srgb,var(--azul-claro) 80%,var(--azul-rey));mix-blend-mode:multiply} /* multiply tiñe de azul vivo sin lavar la foto */
-.slide.tono-2>img:not(.frente){filter:grayscale(.8) contrast(1.08) saturate(1.2)}
-.slide.tono-2::before{background:color-mix(in srgb,var(--azul-claro) 45%,var(--azul-rey));mix-blend-mode:multiply}
-.slide.tono-1::after,.slide.tono-2::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--azul-noche) 55%,transparent))}
+/* Color azul institucional (opcional por slide): velo CSS de respaldo; con GD se usa la copia en duotono */
+.slide.tono-1>img:not(.frente){filter:grayscale(1) contrast(1.06) brightness(1.04)}
+.slide.tono-1::before{background:color-mix(in srgb,var(--azul-velo) 65%,transparent)} /* azul sobrio: foto en gris con velo azul */
+.slide.tono-1::after,/* Profundidad: base y esquinas más oscuras para que destaquen las personas y la tarjeta */
+.slide.tono-1::after{background:linear-gradient(0deg,color-mix(in srgb,var(--azul-sombra) 60%,transparent),transparent 38%),radial-gradient(ellipse at 50% 40%,transparent 45%,color-mix(in srgb,var(--azul-sombra) 45%,transparent))}
+.slide.tono-1 .tarjeta{background:var(--azul-panel);border-color:rgba(255,255,255,.14)} /* tarjeta translúcida: deja ver la foto */
+/* Con la copia en duotono (inc/slide-duotono.php) la foto ya trae el color: sin filtro ni velo */
+.slide.tono-1.duo>img:not(.frente){filter:none}
+.slide.tono-1.duo::before{content:none}
 .slide.con-frente.tono-0::before{background:linear-gradient(180deg,transparent 72%,rgba(0,0,0,.4))} /* sin tono: solo oscurece el borde inferior para ver los controles */
 
 /* Imagen de frente (PNG sin fondo): apoyada en la base del hero, junto a la tarjeta */
-.slide>img.frente{inset:auto auto 0 3%;width:auto;height:calc(100% - 24px);max-width:60%;object-fit:contain;object-position:left bottom;z-index:1;filter:drop-shadow(0 10px 24px rgba(7,35,92,.35))}
+.slide>img.frente{inset:auto auto 0 3%;width:auto;height:86%;max-width:60%;object-fit:contain;object-position:left bottom;z-index:1;filter:drop-shadow(0 10px 24px rgba(7,35,92,.35))}
 .slide.lado-izq>img.frente{inset:auto 3% 0 auto;object-position:right bottom}
 @media(min-width:901px){
   .slide:first-child>img:not(.frente){object-position:50% 85%} /* fondo del primer slide: se ve más abajo de la foto, así el encuadre sube */
-  .slide:first-child>img.frente{height:92%;max-width:64%;left:2%} /* grupo del primer slide: más grande */
+  .slide:first-child>img.frente{height:92%;max-width:50%;left:2%} /* primer slide: más alto, sin quedar detrás de la tarjeta */
 }
 @media(max-width:900px){
   .slide>img.frente,.slide.lado-izq>img.frente{inset:28px auto auto 50%;transform:translateX(-50%);width:94%;height:auto;max-width:94%}

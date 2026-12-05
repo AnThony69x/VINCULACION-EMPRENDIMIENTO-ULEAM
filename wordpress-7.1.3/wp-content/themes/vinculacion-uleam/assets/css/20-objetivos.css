@@ -1,0 +1,54 @@
+/* Página Objetivos: secciones con tarjetas numeradas. El icono se elige con la clase ico-* del grupo (Avanzado → Clases CSS). */
+.obj-sec{margin:0 0 56px}
+.obj-sec .kicker{margin:0 0 6px}
+.obj-sec h2.titulo{color:var(--azul);font-size:clamp(24px,3vw,32px);margin:0 0 var(--e2)}
+.obj-sec h2.titulo::after{content:"";display:block;width:56px;height:4px;margin-top:10px;border-radius:4px;background:var(--rojo)}
+.obj-sec .obj-intro{color:var(--gris);margin:0 0 var(--e3)}
+.obj-lista>.wp-block-group__inner-container{display:flex;flex-wrap:wrap;gap:var(--e2);counter-reset:obj}
+.obj{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");flex:1 1 300px;position:relative;margin:0;padding:var(--e3);background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--azul);border-radius:var(--radio);box-shadow:var(--sombra)}
+.obj>.wp-block-group__inner-container::before{content:"";display:block;width:52px;height:52px;margin-bottom:var(--e2);border-radius:14px;background:linear-gradient(145deg,var(--azul-cl),var(--azul-cl-2))}
+.obj::after{content:"";position:absolute;top:calc(var(--e3) + 13px);left:calc(var(--e3) + 13px);width:26px;height:26px;background:var(--azul-medio);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.obj h3{color:var(--azul);font-size:17px;margin:0 0 var(--e1)}
+.obj p{color:var(--texto);font-size:14px;line-height:1.7;margin:0}
+/* Numeradas: número grande en la esquina */
+.obj-num .obj{counter-increment:obj}
+.obj-num .obj::before{content:counter(obj,decimal-leading-zero);position:absolute;top:var(--e3);right:var(--e3);color:var(--azul-cl-2);font-size:34px;font-weight:600;line-height:1}
+/* En fila: icono a la izquierda y texto largo a la derecha */
+.obj-filas .obj{flex-basis:100%;border-top-width:1px;border-left:4px solid var(--azul);padding-left:104px;padding-right:96px}
+.obj-filas .obj>.wp-block-group__inner-container::before{position:absolute;left:var(--e3);top:var(--e3);margin:0}
+@media(max-width:600px){
+  .obj-sec{margin-bottom:var(--e4)}
+  .obj,.obj-filas .obj{flex-basis:100%;padding:var(--e3) var(--e2)}
+  .obj::after{left:calc(var(--e2) + 13px)}
+  .obj-filas .obj>.wp-block-group__inner-container::before{position:static;margin-bottom:var(--e2)}
+  .obj-num .obj::before{right:var(--e2)}
+}
+.obj.ico-diana{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E")}
+.obj.ico-personas{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")}
+.obj.ico-brujula{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z'/%3E%3C/svg%3E")}
+.obj.ico-edificio{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Cpath d='M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01'/%3E%3C/svg%3E")}
+.obj.ico-gestion{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='m19 9-5 5-4-4-3 3'/%3E%3C/svg%3E")}
+.obj.ico-enlace{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E")}
+.obj.ico-capas{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 10 5-10 5L2 7z'/%3E%3Cpath d='m2 17 10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E")}
+.obj.ico-birrete{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E")}
+.obj.ico-lupa{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E")}
+.obj.ico-globo{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E")}
+.obj.ico-maletin{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E")}
+.obj.ico-corazon{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z'/%3E%3C/svg%3E")}
+.obj .inicio-ver{margin-top:var(--e2)}
+/* Listas plegables (bloque Detalles): proyectos por año */
+.obj-sec details{margin:0 0 var(--e1);background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra)}
+.obj-sec summary{min-height:52px;padding:14px var(--e3);color:var(--azul);font-weight:600;cursor:pointer}
+.obj-sec details ul{margin:0;padding:0 var(--e3) var(--e2) calc(var(--e3) + var(--e2));font-size:14px;line-height:1.6}
+.obj-sec details li{margin:0 0 var(--e1)}
+.obj-sec details p{padding:0 var(--e3) var(--e2);font-size:14px}
+/* Seis accesos rápidos: dos filas de tres; en pantallas anchas, una sola fila */
+@media(min-width:1000px){.accesos:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){.accesos:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.accesos:has(>:nth-child(6):last-child) .acceso{padding-inline:var(--e2)}}
+.obj-sec details li a{color:var(--azul-medio);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.obj-sec details li a:hover{color:var(--azul-osc)}
+.obj-sec details figure{max-width:520px;margin:0 var(--e3) var(--e2)}
+/* Listas dentro de una tarjeta: en columnas si hay espacio */
+.obj ul{columns:220px;gap:var(--e3);margin:var(--e1) 0 var(--e2);padding-left:var(--e2);font-size:14px;line-height:1.6}
+.obj li{break-inside:avoid}
+.obj p+p{margin-top:var(--e1)}

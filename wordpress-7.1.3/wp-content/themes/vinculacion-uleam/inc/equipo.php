@@ -6,6 +6,7 @@ add_action( 'add_meta_boxes', function () {
 	add_meta_box( 'persona_extra', 'Cargo y destacado', function ( $post ) {
 		wp_nonce_field( 'persona_extra', 'persona_extra_nonce' );
 		echo '<p><label>Cargo<br><input type="text" name="cargo" class="widefat" value="' . esc_attr( get_post_meta( $post->ID, 'cargo', true ) ) . '" placeholder="Si lo dejas vacío se muestra el área"></label></p>'
+			. '<p><label>Correo institucional (se publica en la tarjeta)<br><input type="email" name="correo" class="widefat" value="' . esc_attr( get_post_meta( $post->ID, 'correo', true ) ) . '"></label></p>'
 			. '<p><label><input type="checkbox" name="principal" value="1"' . checked( get_post_meta( $post->ID, 'principal', true ), '1', false ) . '> Autoridad principal (tarjeta destacada)</label></p>';
 	}, 'persona', 'side' );
 } );
@@ -15,6 +16,7 @@ add_action( 'save_post_persona', function ( $id ) {
 		return;
 	}
 	update_post_meta( $id, 'cargo', sanitize_text_field( wp_unslash( $_POST['cargo'] ?? '' ) ) );
+	update_post_meta( $id, 'correo', sanitize_email( wp_unslash( $_POST['correo'] ?? '' ) ) );
 	update_post_meta( $id, 'principal', empty( $_POST['principal'] ) ? '' : '1' );
 } );
 

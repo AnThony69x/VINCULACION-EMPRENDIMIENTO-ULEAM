@@ -1,0 +1,28 @@
+/* Proyectos por año (.proyectos): buscador, un panel por año y los proyectos como filas numeradas. */
+.proy-buscar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 var(--e2)}
+.proy-buscar label{flex:1 1 280px}
+.proy-buscar label.proy-sede{flex:0 1 260px}
+.proy-buscar select{width:100%;min-height:52px;padding:0 var(--e2);font:inherit;font-size:15px;color:var(--azul);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);background:var(--blanco)}
+.proy-buscar input{width:100%;min-height:52px;padding:0 var(--e2) 0 50px;font:inherit;font-size:15px;color:var(--texto);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);background:var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23005689' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") 18px center/20px no-repeat}
+.proy-buscar p{flex-basis:100%;order:3;min-height:1.6em;margin:0;font-size:14px;color:var(--gris)}
+.proyectos details{overflow:hidden;margin:0 0 var(--e2)}
+.proyectos summary{display:flex;align-items:center;gap:var(--e2);min-height:76px;padding:var(--e2) var(--e3);list-style:none}
+.proyectos summary::-webkit-details-marker{display:none}
+.proyectos summary::before{content:"";flex:none;width:44px;height:44px;border-radius:12px;background:var(--azul-cl-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23005689' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E") center/22px no-repeat}
+.proyectos summary strong{font-size:20px;font-weight:600}
+.proyectos summary em{margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--azul-cl);font-size:13px;font-style:normal}
+.proyectos summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--azul);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.proyectos details[open]>summary{background:var(--grad-azul);color:var(--blanco)}
+.proyectos details[open]>summary em{background:var(--blanco);color:var(--azul)}
+.proyectos details[open]>summary::after{border-color:var(--blanco);transform:rotate(225deg)}
+.proyectos details ul{max-height:620px;overflow:auto;margin:0;padding:0;list-style:none;counter-reset:proy}
+/* Una fila por proyecto: número a la izquierda y nombre a lo ancho */
+.proyectos details li{position:relative;min-height:60px;margin:0;padding:18px var(--e3) 18px 84px;border-bottom:1px solid var(--linea);font-size:15px;line-height:1.5;counter-increment:proy;transition:background .2s}
+.proyectos details li em{display:block;margin-top:4px;font-size:13px;font-style:normal;color:var(--gris)}
+.proyectos details li:nth-child(even){background:var(--fondo)}
+.proyectos details li:hover{background:var(--azul-cl)}
+.proyectos details li:last-child{border-bottom:0}
+.proyectos details li[hidden]{display:none}
+.proyectos details li::before{content:counter(proy,decimal-leading-zero);position:absolute;left:var(--e3);top:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--azul-cl-2);color:var(--azul);font-size:13px;font-weight:600}
+@media(max-width:600px){.proyectos summary{padding:var(--e2)}.proyectos summary em{font-size:12px;padding:4px 10px}.proyectos details ul{max-height:70vh}.proyectos details li{padding:14px var(--e2) 14px 64px;font-size:14px}.proyectos details li::before{left:var(--e2)}}
+@media(prefers-reduced-motion:reduce){.proyectos summary::after,.proyectos details li{transition:none}}

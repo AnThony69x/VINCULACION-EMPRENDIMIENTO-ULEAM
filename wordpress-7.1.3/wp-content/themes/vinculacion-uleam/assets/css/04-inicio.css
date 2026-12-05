@@ -2,7 +2,8 @@
 /* ===== HERO / SLIDER ===== */
 .hero{position:relative;overflow:hidden;color:#fff;background:var(--azul-osc);height:min(78vh,720px);min-height:560px}
 .slider{position:absolute;inset:0}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s}
+/* isolation + fondo propio: el tinte (multiply) se mezcla igual durante el fundido y después, aunque no haya foto de fondo */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s;isolation:isolate;background:var(--azul-osc)}
 .slide.on{opacity:1;visibility:visible}
 .slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,64,107,.15),rgba(6,64,107,.55));z-index:1}

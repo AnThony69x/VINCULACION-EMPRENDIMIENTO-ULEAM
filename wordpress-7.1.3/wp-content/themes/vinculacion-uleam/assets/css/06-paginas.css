@@ -16,6 +16,11 @@
 .pagina-cont figure{margin:0 0 24px}
 .pagina-cont .brandbook{max-width:900px;margin-inline:auto}
 .pagina-cont p{margin-bottom:16px}
+/* Texto libre del editor: sangría de listas, aire en títulos y tablas */
+.pagina-cont>ul,.pagina-cont>ol{margin:0 0 var(--e2);padding-left:var(--e3)}
+.pagina-cont>h2{margin:var(--e3) 0 var(--e2)}
+.pagina-cont>table{width:100%;border-collapse:collapse;margin-bottom:var(--e2)}
+.pagina-cont>table td{border:1px solid var(--linea);padding:var(--e1);vertical-align:top}
 @media(max-width:760px){
   .pagina-cont{padding:32px 16px 48px}
 }

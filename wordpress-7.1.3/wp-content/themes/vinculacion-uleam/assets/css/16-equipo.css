@@ -19,3 +19,5 @@
 .eq-pausa .ico{width:18px;height:18px}
 @media(max-width:860px){.eq-con-solo{grid-template-columns:minmax(0,1fr)}.eq-solo .oc-main{width:min(100%,340px)}.eq-carr{padding-top:48px}.eq-pausa{top:0}}
 @media(max-width:560px){.eq-pista .oc-c{width:200px}}
+/* En el carrusel solo nombre y cargo; el correo se ve en Recursos Humanos */
+.eq .oc-mail{display:none}
