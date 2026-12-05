@@ -51,7 +51,7 @@ add_action( 'admin_menu', function () {
 // Y sus escrituras por la API (este filtro también cubre las peticiones por lotes).
 add_filter( 'rest_request_before_callbacks', function ( $r, $handler, $req ) {
 	if ( ! in_array( $req->get_method(), array( 'GET', 'HEAD', 'OPTIONS' ), true )
-		&& preg_match( '#^/wp/v2/(templates|template-parts|global-styles|font-families|navigation|widgets|sidebars)\b#', $req->get_route() )
+		&& preg_match( '#^/wp/v2/(templates|template-parts|global-styles|font-families|navigation|widgets|sidebars)\b#i', $req->get_route() )
 		&& ! current_user_can( 'switch_themes' ) ) {
 		return new WP_Error( 'uleam_rol', 'No tiene permiso para cambiar el diseño del tema.', array( 'status' => 403 ) );
 	}

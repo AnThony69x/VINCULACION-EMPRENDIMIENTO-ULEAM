@@ -107,6 +107,13 @@ function uleam_hoja_colores( $archivos ) {
 	$u      = wp_upload_dir();
 	$nombre = 'uleam-colores-' . md5( wp_json_encode( array( $c, array_map( 'filemtime', $archivos ), filemtime( __FILE__ ) ) ) ) . '.css';
 	$ruta   = $u['basedir'] . '/' . $nombre;
+	if ( ! file_exists( $ruta ) ) { // las pruebas de color del Personalizador no se acumulan: fuera las de más de un día
+		foreach ( glob( $u['basedir'] . '/uleam-colores-*.css' ) as $vieja ) {
+			if ( filemtime( $vieja ) < time() - DAY_IN_SECONDS ) {
+				wp_delete_file( $vieja );
+			}
+		}
+	}
 	if ( ! file_exists( $ruta ) && false === file_put_contents( $ruta, uleam_recolor( implode( "\n", array_map( 'file_get_contents', $archivos ) ), $c ) ) ) {
 		return '';
 	}

@@ -19,7 +19,7 @@ function uleam_marco( $cuerpo, $alto, $ancho = 100 ) {
 	$doc .= '<style>*{animation:none!important}body{margin:0;overflow:hidden}</style>' . $cuerpo;
 	// $ancho > 100: se dibuja más grande y se reduce, para ver la versión de escritorio en poco espacio.
 	$z = 100 / $ancho;
-	echo '<div style="height:' . (int) ( $alto * $z ) . 'px;overflow:hidden;border:1px solid #dcdcde;border-radius:8px"><iframe title="Así se verá" sandbox="" tabindex="-1" style="border:0;width:' . (int) $ancho . '%;height:' . (int) $alto . 'px;transform:scale(' . esc_attr( $z ) . ');transform-origin:0 0" srcdoc="' . esc_attr( $doc ) . '"></iframe></div>';
+	echo '<div style="height:' . (int) ( $alto * $z ) . 'px;overflow:hidden;border:1px solid #dcdcde;border-radius:8px"><iframe title="Así se verá" sandbox="" tabindex="-1" style="border:0;width:' . (int) $ancho . '%;height:' . (int) $alto . 'px;transform:scale(' . esc_attr( $z ) . ');transform-origin:0 0" srcdoc="' . htmlspecialchars( $doc, ENT_QUOTES, 'UTF-8', true ) . '"></iframe></div>';
 	echo '<p class="description">Así se ve en la web. Se actualiza al guardar.</p>';
 }
 

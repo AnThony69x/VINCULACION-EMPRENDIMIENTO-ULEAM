@@ -14,7 +14,7 @@ add_shortcode( 'pestanas', function ( $a ) {
 	$dentro  = true;
 	foreach ( array_filter( array_map( 'sanitize_title', explode( ',', $a['paginas'] ) ) ) as $slug ) {
 		$p = get_page_by_path( $slug );
-		if ( ! $p || 'publish' !== $p->post_status ) {
+		if ( ! $p || 'publish' !== $p->post_status || $p->post_password ) {
 			continue;
 		}
 		$tabs    .= '<button type="button" role="tab" id="tab-' . esc_attr( $slug ) . '" aria-controls="' . esc_attr( $slug ) . '">'
