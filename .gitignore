@@ -1,0 +1,23 @@
+# Scripts locales (hay plantillas .example) y credenciales
+/arrancar.sh
+/detener.sh
+/credenciales.txt
+
+# Logs y entorno
+*.log
+.env
+.env.*
+!.env.example
+
+# WordPress: config local y archivos subidos
+/wordpress-7.1.3/wp-config.php
+/wordpress-7.1.3/wp-content/uploads/
+
+# Respaldos de base de datos
+/respaldo-*.sql
+
+# Traducciones (las descarga WordPress al instalar)
+/wordpress-7.1.3/wp-content/languages/
+
+# Exportaciones de base de datos para el despliegue (llevan usuarios y correos)
+/despliegue/salida/

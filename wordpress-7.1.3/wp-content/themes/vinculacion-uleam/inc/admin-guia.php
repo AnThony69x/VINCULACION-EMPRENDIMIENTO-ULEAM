@@ -1,0 +1,105 @@
+<?php
+// Ayudas de administración: panel de inicio con botones, aviso claro al editar páginas con contenido automático
+// y columna "Qué muestra" en la lista de páginas.
+
+// Shortcode → qué es y dónde se cambia su contenido (todo editable sin código).
+function uleam_guia_bloques() {
+	$doc = array( 'Documentos del Consejo', 'Esta lista se arma sola con los documentos subidos. Para agregar uno, súbalo desde Documentos.', array( 'Subir un documento' => 'post-new.php?post_type=documento', 'Subir varios' => 'edit.php?post_type=documento&page=doc-varios', 'Ver todos' => 'edit.php?post_type=documento' ) );
+	$per = array( 'Equipo de personal', 'Se arma solo con las personas registradas. Agregue o edite personas desde Personal.', array( 'Añadir persona' => 'post-new.php?post_type=persona', 'Ver personal' => 'edit.php?post_type=persona' ) );
+	$apa = array( 'Contenido automático', 'Los textos de esta sección se cambian en Apariencia → Personalizar (no en esta página).', array( 'Abrir el personalizador' => 'customize.php' ) );
+	return array( 'consejo' => $doc, 'organigrama' => $per, 'equipo' => $per, 'horario' => $apa, 'accesos' => $apa, 'biblioteca' => $apa, 'enlaces' => array( 'Tarjetas de enlaces', 'Las tarjetas salen del menú elegido. Cámbielas en Apariencia → Menús.', array( 'Editar menús' => 'nav-menus.php' ) ) );
+}
+
+function uleam_guia_de( $contenido ) {
+	foreach ( uleam_guia_bloques() as $sc => $g ) {
+		if ( has_shortcode( $contenido, $sc ) ) {
+			return $g;
+		}
+	}
+	return null;
+}
+
+// El editor muestra la página con el aspecto real del sitio (tipografía, colores y tarjetas).
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'editor-styles' );
+	add_editor_style( array( 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap', 'assets/css/07-mision-vision.css', 'assets/admin/editor.css' ) );
+} );
+// Variables de color y espacios: se toman de 01-base.css para no duplicar la paleta.
+add_filter( 'block_editor_settings_all', function ( $s ) {
+	preg_match_all( '/:root\{[^}]*\}/', (string) file_get_contents( get_template_directory() . '/assets/css/01-base.css' ), $m );
+	$s['styles'][] = array( 'css' => implode( '', $m[0] ) );
+	return $s;
+} );
+add_action( 'enqueue_block_editor_assets', function () {
+	$f = get_template_directory() . '/assets/admin/admin.css';
+	wp_enqueue_style( 'uleam-admin', get_template_directory_uri() . '/assets/admin/admin.css', array(), filemtime( $f ) );
+	// Sin la guía de bienvenida en inglés/ventana emergente al abrir el editor.
+	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/preferences").set("core/edit-post","welcomeGuide",false);});' );
+} );
+
+// Aviso dentro del editor: aparece arriba, con botones, en lugar de dejar al usuario frente a "[consejo]".
+add_action( 'enqueue_block_editor_assets', function () {
+	$s = get_current_screen();
+	$p = get_post();
+	if ( ! $s || 'page' !== $s->post_type || ! $p ) {
+		return;
+	}
+	if ( ! ( $g = uleam_guia_de( $p->post_content ) ) ) { // página de texto libre: explica dónde va cada dato del banner
+		wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("info","Escriba el texto debajo del título. El título de la página es el encabezado del banner; su subtítulo está en Extracto y las etiquetas en el panel lateral (icono de la derecha, arriba). Para cambiar algo, haga clic sobre el texto y escriba.",{isDismissible:true});});' );
+		return;
+	}
+	$acciones = array();
+	foreach ( $g[2] as $l => $u ) {
+		$acciones[] = array( 'label' => $l, 'url' => admin_url( $u ), 'variant' => $acciones ? 'secondary' : 'primary' );
+	}
+	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("info",' . wp_json_encode( $g[0] . ': ' . $g[1] . ' No borre el recuadro azul punteado que verá más abajo.' ) . ',{isDismissible:false,actions:' . wp_json_encode( $acciones ) . '});});' );
+} );
+
+// Lista de páginas: sin Autor ni Comentarios (no se usan) y con "Qué muestra" junto al título.
+add_filter( 'manage_pages_columns', fn( $c ) => array( 'cb' => $c['cb'], 'title' => $c['title'], 'uleam_guia' => 'Qué muestra', 'date' => $c['date'] ) );
+add_action( 'manage_pages_custom_column', function ( $col, $id ) {
+	if ( 'uleam_guia' !== $col ) {
+		return;
+	}
+	$g = uleam_guia_de( get_post_field( 'post_content', $id ) );
+	echo $g ? esc_html( $g[0] ) . ' <small>(se llena solo)</small>' : 'Texto e imágenes editables';
+}, 10, 2 );
+
+add_action( 'admin_init', fn() => remove_action( 'welcome_panel', 'wp_welcome_panel' ) ); // el panel de bienvenida de WordPress tapa las tareas habituales
+add_filter( 'get_user_option_screen_layout_dashboard', fn() => 1 ); // una columna: la tarjeta de tareas usa todo el ancho
+
+// Panel de inicio: una sola tarjeta con las tareas habituales.
+add_action( 'wp_dashboard_setup', function () {
+	global $wp_meta_boxes;
+	$wp_meta_boxes['dashboard'] = array(); // quita widgets que no se usan (novedades de WordPress, borradores rápidos…)
+	wp_add_dashboard_widget( 'uleam_inicio', '¿Qué desea hacer hoy?', function () {
+		$t = array(
+			array( 'Subir un documento', 'Un acta o resolución nueva', 'post-new.php?post_type=documento' ),
+			array( 'Subir varios documentos', 'Muchos archivos de una vez', 'edit.php?post_type=documento&page=doc-varios' ),
+			array( 'Editar una página', 'Cambiar textos e imágenes', 'edit.php?post_type=page' ),
+			array( 'Personal', 'Añadir o editar personas', 'edit.php?post_type=persona' ),
+			array( 'Horario y datos de contacto', 'Apariencia → Personalizar', 'customize.php' ),
+			array( 'Imágenes del inicio', 'Slides de la portada', 'edit.php?post_type=slide' ),
+		);
+		echo '<div class="dx-inicio">';
+		foreach ( $t as $x ) {
+			echo '<a href="' . esc_url( admin_url( $x[2] ) ) . '"><b>' . esc_html( $x[0] ) . '</b><span>' . esc_html( $x[1] ) . '</span></a>';
+		}
+		echo '</div>';
+	} );
+	// La tarjeta ocupa la parte principal del panel.
+	$wp_meta_boxes['dashboard']['normal']['core'] = array( 'uleam_inicio' => $wp_meta_boxes['dashboard']['normal']['core']['uleam_inicio'] ?? array() );
+} );
+
+// Colores y tipografía institucionales en todo el administrador.
+add_action( 'admin_enqueue_scripts', function () {
+	$f = get_template_directory() . '/assets/admin/admin.css';
+	wp_enqueue_style( 'uleam-admin', get_template_directory_uri() . '/assets/admin/admin.css', array(), filemtime( $f ) );
+} );
+// Textos de WordPress que la traducción al español deja en inglés en el menú.
+add_filter( 'gettext', function ( $t, $o ) {
+	return array( 'Add Page' => 'Añadir página', 'Collapse Menu' => 'Contraer menú', 'Add New Page' => 'Añadir página', 'Add Post' => 'Añadir entrada', 'Add New Post' => 'Añadir entrada', 'Library' => 'Biblioteca', 'Add Media File' => 'Añadir archivo', 'Add New Media File' => 'Añadir archivo' )[ $o ] ?? $t;
+}, 10, 2 );
+add_filter( 'gettext_with_context', function ( $t, $o ) {
+	return array( 'Add Page' => 'Añadir página', 'Collapse Menu' => 'Contraer menú', 'Add Post' => 'Añadir entrada', 'Library' => 'Biblioteca', 'View' => 'Ver', 'Preview' => 'Vista previa' )[ $o ] ?? $t;
+}, 10, 2 );

@@ -1,0 +1,43 @@
+/* Pie del sitio. */
+/* ===== FOOTER ===== */
+footer{background:var(--azul-osc);color:#fff;padding:56px 0 22px;border-radius:0;margin-top:0}
+.pie{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:30px}
+.pie h5{font-size:14px;margin-bottom:12px;color:#fff}
+.pie a,.pie p{display:block;font-size:13px;opacity:.88;margin-bottom:7px;line-height:1.5}
+.pie a:hover{opacity:1;text-decoration:underline}
+.pie .logo{color:#fff}
+.pie .logo small{color:#cfd9f5}
+.pie .sociales{display:flex;gap:8px;margin-top:10px}
+.pie .sociales a{background:rgba(255,255,255,.12);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:12px;margin:0}
+.pie .sociales a:hover{background:var(--rojo);color:#fff;text-decoration:none}
+.copy{text-align:center;font-size:12px;opacity:.75;margin-top:30px;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+@media(max-width:1000px){
+  .pie{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .pie{grid-template-columns:1fr}
+}
+/* Pie del sitio: banda azul profunda en 4 columnas (sobre la dirección, enlaces, contacto, redes) y franja inferior con el copyright. Mismo ancho que el contenido de la portada. */
+.pie-sitio{margin-top:auto;flex-shrink:0;background:var(--grad-azul);color:#fff;border-top:4px solid var(--rojo);padding:var(--e4) 5vw var(--e3)}
+.pie-g{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1.2fr auto;gap:var(--e4)}
+.pie-col{padding:0} /* anula el padding global de section */
+.pie-col h2{font-size:16px;font-weight:600;margin:0 0 var(--e2)}
+.pie-col p,.pie-contacto,.pie-enlaces{font-size:14px;line-height:1.7;opacity:.88;margin:0}
+.pie-enlaces,.pie-contacto{list-style:none;padding:0}
+.pie-enlaces li+li{margin-top:2px}
+.pie-sitio a{color:#fff}
+.pie-enlaces a,.pie-contacto a{display:inline-block;min-height:28px;align-content:center} /* con ratón basta 28 px; en pantallas táctiles, 40 px */
+@media(pointer:coarse),(max-width:760px){.pie-enlaces a,.pie-contacto a{min-height:40px}}
+.pie-enlaces a:hover,.pie-contacto a:hover{text-decoration:underline}
+.pie-sitio a:focus-visible{outline:3px solid var(--azul-claro);outline-offset:2px}
+.pie-contacto li{display:flex;gap:10px;align-items:flex-start}
+.pie-contacto li+li{margin-top:10px}
+.pie-contacto .ico{flex:none;width:18px;height:18px;margin-top:4px;color:var(--azul-claro)}
+.pie-redes{display:flex;gap:12px}
+.pie-redes a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.pie-redes a:hover{background:var(--azul-claro);border-color:var(--azul-claro);color:var(--azul-noche)}
+.pie-redes .ico{width:19px;height:19px}
+.pie-texto{max-width:1400px;margin:var(--e3) auto 0;padding-top:var(--e2);border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:13px;line-height:1.7;opacity:.8;overflow-wrap:break-word}
+@media(max-width:1000px){.pie-g{grid-template-columns:1fr 1fr;gap:var(--e3)}}
+@media(max-width:600px){.pie-sitio{padding:var(--e3) var(--e2)}.pie-g{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pie-redes a{transition:none}}

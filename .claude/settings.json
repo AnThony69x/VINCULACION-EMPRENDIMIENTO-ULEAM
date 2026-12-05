@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -l *)",
+      "Bash(node --check *)",
+      "Bash(./arrancar.sh)",
+      "Bash(./detener.sh)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(rm -rf *)",
+      "Bash(docker rm *)",
+      "Bash(docker volume rm *)",
+      "Bash(scp *)",
+      "Bash(rsync *)"
+    ],
+    "deny": [
+      "Read(**/credenciales.txt)",
+      "Read(**/wp-config.php)",
+      "Read(**/despliegue/salida/**)",
+      "Edit(**/wp-admin/**)",
+      "Edit(**/wp-includes/**)"
+    ]
+  }
+}
