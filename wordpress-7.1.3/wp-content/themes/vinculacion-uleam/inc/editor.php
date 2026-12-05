@@ -28,6 +28,7 @@ add_filter( 'block_editor_settings_all', function ( $s, $ctx ) {
 	foreach ( glob( "$dir/assets/css/*.css" ) as $f ) {
 		$s['styles'][] = array( 'css' => uleam_css_editor( file_get_contents( $f ), $portada ), 'baseURL' => $base . basename( $f ) );
 	}
+	$s['styles'][] = array( 'css' => uleam_iconos_css() );
 	$s['styles'][] = array( 'css' => file_get_contents( "$dir/assets/admin/editor.css" ) );
 	if ( $portada ) {
 		$s['styles'][] = array( 'css' => '.editor-styles-wrapper .is-root-container{max-width:none;padding:0 5vw 64px}.editor-styles-wrapper .inicio-equipo{margin-inline:-5vw}' );

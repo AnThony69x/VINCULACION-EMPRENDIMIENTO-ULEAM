@@ -17,6 +17,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		$prev = $h;
 	}
 
+	wp_add_inline_style( $prev, uleam_iconos_css() );
+
 	$prev = array();
 	foreach ( ULEAM_JS as $i => $n ) {
 		$h = $i ? "uleam-$n" : 'vinculacion-uleam';

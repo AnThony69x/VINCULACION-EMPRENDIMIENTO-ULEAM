@@ -32,9 +32,12 @@ function uleam_opciones( $lista, $valor, $nombre ) {
 }
 
 add_action( 'enqueue_block_editor_assets', function () {
-	$f = get_template_directory() . '/assets/admin/bloques.js';
+	$dir = get_template_directory() . '/assets/admin';
+	$uri = get_template_directory_uri() . '/assets/admin';
+	wp_enqueue_script( 'uleam-iconos', "$uri/iconos.js", array( 'wp-hooks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-compose' ), filemtime( "$dir/iconos.js" ), true );
+	$f = "$dir/bloques.js";
 	wp_enqueue_script( 'uleam-bloques', get_template_directory_uri() . '/assets/admin/bloques.js',
-		array( 'wp-hooks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-blocks', 'wp-server-side-render', 'wp-shortcode', 'wp-compose' ), filemtime( $f ), true );
+		array( 'uleam-iconos', 'wp-blocks', 'wp-server-side-render', 'wp-shortcode' ), filemtime( $f ), true );
 	$guia = array();
 	foreach ( uleam_guia_bloques() as $sc => $g ) {
 		$acciones = array();
@@ -43,6 +46,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 		}
 		$guia[ $sc ] = array( 'ayuda' => $g[1], 'acciones' => $acciones );
 	}
+	wp_localize_script( 'uleam-iconos', 'uleamIconosDatos', array( 'lista' => uleam_iconos_lista(), 'alias' => ULEAM_ICONO_ALIAS ) );
 	wp_localize_script( 'uleam-bloques', 'uleamBloques', array(
 		'nombres'   => ULEAM_AUTOMATICOS,
 		'guia'      => $guia,
@@ -50,14 +54,13 @@ add_action( 'enqueue_block_editor_assets', function () {
 		'areas'     => uleam_opciones( get_terms( array( 'taxonomy' => 'area', 'hide_empty' => false ) ), 'slug', 'name' ),
 		'secciones' => uleam_opciones( get_terms( array( 'taxonomy' => 'seccion', 'hide_empty' => false ) ), 'slug', 'name' ),
 		'paginas'   => uleam_opciones( get_pages( array( 'sort_column' => 'post_title' ) ), 'post_name', 'post_title' ),
-		'iconos'    => uleam_iconos_lista(),
 	) );
 } );
 
 function uleam_iconos_lista() {
 	$o = array();
-	foreach ( ENL_ICONOS as $k => $l ) {
-		$o[] = array( 'value' => $k, 'label' => $l );
+	foreach ( ULEAM_ICONOS as $k => $l ) {
+		$o[] = array( 'value' => $k, 'label' => $l, 'trazo' => uleam_trazo( $k ) );
 	}
 	return $o;
 }

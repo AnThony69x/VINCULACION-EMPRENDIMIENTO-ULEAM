@@ -29,18 +29,14 @@ function doc_url( $id ) {
 }
 
 // Campos extra de cada sección (pestaña): orden e icono.
-const DOC_ICONOS_LISTA = array( 'users' => 'Personas', 'file-text' => 'Documento', 'scale' => 'Balanza', 'folder' => 'Carpeta', 'archive' => 'Archivo', 'calendar' => 'Calendario', 'graduation-cap' => 'Birrete', 'shield' => 'Escudo', 'star' => 'Estrella', 'bar-chart' => 'Gráfico', 'target' => 'Objetivo', 'eye' => 'Ojo' );
+const DOC_ICONOS_LISTA = ULEAM_ICONOS;
 
 function doc_seccion_campos( $term = null ) {
 	$orden = $term ? get_term_meta( $term->term_id, 'orden', true ) : '';
 	$icono = $term ? doc_icono( $term ) : 'folder';
-	$sel   = '';
-	foreach ( DOC_ICONOS_LISTA as $k => $l ) {
-		$sel .= '<option value="' . esc_attr( $k ) . '"' . selected( $icono, $k, false ) . '>' . esc_html( $l ) . '</option>';
-	}
 	$f = array(
 		'Orden de la pestaña' => '<input type="number" name="doc_orden" value="' . esc_attr( $orden ) . '" min="0" step="1"><p class="description">Menor número = aparece primero. Las secciones sin documentos no se muestran.</p>',
-		'Icono'               => '<select name="doc_icono">' . $sel . '</select>',
+		'Icono'               => uleam_selector_icono( 'doc_icono', $icono ),
 	);
 	foreach ( $f as $label => $campo ) {
 		echo $term ? '<tr class="form-field"><th scope="row">' . esc_html( $label ) . '</th><td>' . $campo . '</td></tr>' : '<div class="form-field"><label>' . esc_html( $label ) . '</label>' . $campo . '</div>';

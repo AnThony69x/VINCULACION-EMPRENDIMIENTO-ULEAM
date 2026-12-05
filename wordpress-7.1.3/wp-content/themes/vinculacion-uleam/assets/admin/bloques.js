@@ -46,8 +46,7 @@
       return el('div', { key: slug + n, className: 'uleam-pestana' },
         el('strong', null, 'Pestaña ' + (n + 1)),
         elegir('Página', D.paginas, slug, function (v) { var p = pags.slice(); p[n] = v; guardar(p.filter(Boolean), ics); }, '(quitar)'),
-        window.uleamIconos ? el(window.uleamIconos.Selector, { valor: ics[n], cambiar: function (v) { var i = pags.map(function (_, k) { return ics[k] || ''; }); i[n] = v; guardar(pags, i); } })
-          : elegir('Icono', D.iconos, ics[n], function (v) { var i = pags.map(function (_, k) { return ics[k] || ''; }); i[n] = v; guardar(pags, i); }, 'Carpeta'),
+        el(window.uleamIconos.Selector, { valor: ics[n], cambiar: function (v) { var i = pags.map(function (_, k) { return ics[k] || ''; }); i[n] = v; guardar(pags, i); } }),
         el(C.Button, { variant: 'tertiary', disabled: !n, onClick: function () { mover(n, -1); } }, 'Subir'),
         el(C.Button, { variant: 'tertiary', disabled: n === pags.length - 1, onClick: function () { mover(n, 1); } }, 'Bajar'));
     }), elegir('Añadir una pestaña', D.paginas, '', function (v) { if (v) guardar(pags.concat(v), ics); }, 'Elegir página…'));

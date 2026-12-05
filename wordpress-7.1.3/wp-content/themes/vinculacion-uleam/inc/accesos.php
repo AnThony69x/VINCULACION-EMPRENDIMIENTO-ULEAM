@@ -1,6 +1,6 @@
 <?php
-// [accesos]: tarjetas de acceso rápido con los enlaces del menú "Accesos rápidos" (Apariencia → Menús). El nombre del icono va en la
-// Descripción del enlace; el texto de la tarjeta, en "Atributo de título" o, si falta, en el extracto de la página enlazada.
+// [accesos]: tarjetas de acceso rápido con los enlaces del menú "Accesos rápidos" (Apariencia → Menús). El icono se elige en cada
+// enlace del menú; el texto de la tarjeta, en "Atributo de título" o, si falta, en el extracto de la página enlazada.
 
 add_shortcode( 'accesos', function ( $atts ) {
 	$texto = shortcode_atts( array( 'texto' => 'Ingresar' ), $atts )['texto']; // etiqueta del enlace de cada tarjeta, editable en el bloque
@@ -15,7 +15,7 @@ add_shortcode( 'accesos', function ( $atts ) {
 		public function start_el( &$o, $item, $depth = 0, $args = null, $id = 0 ) {
 			$txt = $item->attr_title ?: get_post_field( 'post_excerpt', 'post_type' === $item->type ? $item->object_id : url_to_postid( $item->url ) );
 			$o  .= '<a class="acceso" href="' . esc_url( $item->url ) . '"' . ( '_blank' === $item->target ? ' target="_blank" rel="noopener"' : '' ) . '>'
-				. '<span class="icono">' . uleam_icon( $item->description ) . '</span><b>' . esc_html( $item->title ) . '</b>'
+				. '<span class="icono">' . uleam_icon( uleam_icono_enlace( $item->ID, $item->description ) ) . '</span><b>' . esc_html( $item->title ) . '</b>'
 				. ( $txt ? '<small>' . esc_html( $txt ) . '</small>' : '' )
 				. '<span class="acceso-ir">' . esc_html( $this->texto ) . uleam_icon( 'arrow-right' ) . '</span></a>';
 		}

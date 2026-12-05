@@ -50,3 +50,15 @@
 /* Controles de los bloques automáticos (panel lateral del editor) */
 .uleam-pestana { border: 1px solid var(--dx-linea); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 .components-panel__body .components-button.is-secondary { margin: 0 8px 8px 0; }
+
+/* Selector visual de iconos (formularios y editor) */
+.u-ico summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; cursor: pointer; padding: 6px 0; }
+.u-ico-actual { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--dx-linea); border-radius: 8px; background: var(--dx-azul-cl); color: var(--dx-azul); }
+.u-ico-cambiar { color: var(--dx-azul); text-decoration: underline; }
+.u-ico-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; margin: 6px 0 12px; }
+.u-ico-rejilla label, .u-ico-rejilla button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--dx-linea); border-radius: 8px; background: #fff; color: var(--dx-azul); cursor: pointer; font-size: 11px; text-align: center; line-height: 1.2; }
+.u-ico-rejilla input { position: absolute; opacity: 0; }
+.u-ico-rejilla label:has(:checked), .u-ico-rejilla button.elegido { border-color: var(--dx-azul); box-shadow: 0 0 0 2px var(--dx-azul); background: var(--dx-azul-cl); }
+.u-ico-rejilla label:has(:focus-visible), .u-ico-rejilla button:focus-visible { outline: 2px solid var(--dx-azul); outline-offset: 2px; }
+.u-ico svg, .u-ico-rejilla svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.u-ico-menu > span { display: block; font-style: italic; }
