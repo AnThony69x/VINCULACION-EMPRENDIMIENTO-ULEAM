@@ -12,6 +12,17 @@ add_action( 'after_setup_theme', function () {
 	) );
 } );
 
+// Buscador de la cabecera (se pinta dos veces: escritorio y barra móvil; el CSS muestra solo uno).
+function uleam_buscador( $clase ) {
+	if ( is_search() && ( isset( $_GET['a'] ) || isset( $_GET['g'] ) ) ) { // con filtros, la búsqueda baja junto a los documentos (search.php)
+		return;
+	}
+	$b = get_theme_mod( 'uleam_buscar', ULEAM_BUSCAR );
+	echo '<form class="buscar ' . esc_attr( $clase ) . '" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '">'
+		. '<input type="search" name="s" autocomplete="off" placeholder="' . esc_attr( 'buscar-movil' === $clase ? 'Buscar…' : $b ) . '" aria-label="' . esc_attr( $b ) . '">'
+		. '<button type="submit" aria-label="Buscar">' . uleam_icon( 'search' ) . '</button></form>';
+}
+
 // Iconos y su selector visual (van primero: otros archivos usan la lista).
 require get_template_directory() . '/inc/iconos.php';
 require get_template_directory() . '/inc/colores.php';
