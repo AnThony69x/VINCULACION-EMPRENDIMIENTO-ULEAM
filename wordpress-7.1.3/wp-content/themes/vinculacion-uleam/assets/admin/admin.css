@@ -24,7 +24,9 @@
 
 /* Panel de inicio: botones grandes */
 .dx-inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-.dx-inicio a { display: grid; gap: 4px; padding: 16px; min-height: 88px; border: 1px solid var(--dx-linea); border-radius: 8px; text-decoration: none; color: var(--dx-azul); background: var(--dx-azul-cl); }
+.dx-grupo { margin: 18px 0 10px; font: 600 14px Montserrat, system-ui, sans-serif; color: var(--dx-azul); }
+.dx-inicio .ico { width: 28px; height: 28px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dx-inicio a { display: grid; align-content: start; gap: 4px; padding: 16px; min-height: 88px; border: 1px solid var(--dx-linea); border-radius: 8px; text-decoration: none; color: var(--dx-azul); background: var(--dx-azul-cl); }
 .dx-inicio a:hover, .dx-inicio a:focus-visible { border-color: var(--dx-azul); box-shadow: 0 0 0 1px var(--dx-azul); }
 .dx-inicio b { font-size: 15px; }
 .dx-inicio span { color: #3c434a; }

@@ -25,7 +25,7 @@ add_action( 'customize_register', function ( $c ) {
 	$campos = array(
 		'ha_inicio'    => array( 'Hora de apertura', '08:00', 'time', 'sanitize_text_field' ),
 		'ha_fin'       => array( 'Hora de cierre', '17:00', 'time', 'sanitize_text_field' ),
-		'ha_correo'    => array( 'Correo de atención', 'vinculacion.colectividad@uleam.edu.ec', 'email', 'sanitize_email' ),
+		'ha_correo'    => array( 'Correo de atención (vacío = el correo principal)', '', 'email', 'sanitize_email' ),
 		'ha_nota'      => array( 'Texto de la tarjeta de correo', 'Atendemos consultas y solicitudes por correo electrónico.', 'text', 'sanitize_text_field' ),
 		'ha_direccion' => array( 'Dirección', "Av. Circunvalación – Vía a San Mateo\nManta – Manabí – Ecuador", 'textarea', 'sanitize_textarea_field' ),
 		'ha_consejo'   => array( 'Recomendación bajo el texto del correo', 'Incluye en el mensaje tu nombre, unidad o carrera, asunto y una descripción clara de la solicitud para orientarte más rápido.', 'textarea', 'sanitize_textarea_field' ),
@@ -57,7 +57,7 @@ add_shortcode( 'horario', function () {
 	$ini    = ha_mod( 'ha_inicio', '08:00' );
 	$fin    = ha_mod( 'ha_fin', '17:00' );
 	$dias   = (int) ha_mod( 'ha_dias', 5 );
-	$correo = ha_mod( 'ha_correo', 'vinculacion.colectividad@uleam.edu.ec' );
+	$correo = get_theme_mod( 'uleam_ha_correo' ) ?: get_theme_mod( 'uleam_email', ULEAM_CORREO );
 	$dir    = ha_mod( 'ha_direccion', "Av. Circunvalación – Vía a San Mateo\nManta – Manabí – Ecuador" );
 	$portal = ha_mod( 'ha_portal', 'https://www.uleam.edu.ec/' );
 	$mapa   = ha_mod( 'ha_mapa', 'https://www.google.com/maps/search/?api=1&query=Universidad+Laica+Eloy+Alfaro+de+Manab%C3%AD+Manta' );

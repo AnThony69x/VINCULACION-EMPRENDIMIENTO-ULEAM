@@ -25,7 +25,7 @@
   <div class="marca">
     <div class="wrap">
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="Inicio">
-        <?php if ( has_custom_logo() ) echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'full', false, array( 'alt' => get_bloginfo( 'name' ) ) ); ?>
+        <?php echo uleam_logo(); ?>
         <span class="nombre"><?php bloginfo( 'name' ); ?></span>
       </a>
       <?php if ( ! ( is_search() && ( isset( $_GET['a'] ) || isset( $_GET['g'] ) ) ) ) : // con filtros, la búsqueda baja junto a los documentos (search.php) ?>

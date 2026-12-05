@@ -1,6 +1,6 @@
 <?php
 // Datos básicos para buscadores y para compartir en redes: descripción, Open Graph y Twitter Card.
-// El icono del navegador es el "Icono del sitio" de WordPress (Apariencia → Personalizar → Identidad del sitio).
+// El icono del navegador es el "Icono del sitio" (Personalizar → Logo, nombre y favicon); por defecto, inc/identidad.php.
 
 add_action( 'customize_register', function ( $c ) {
 	$c->add_setting( 'uleam_meta_desc', array( 'default' => ULEAM_META_DESC, 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -11,7 +11,7 @@ const ULEAM_META_DESC = 'Dirección de Vinculación y Emprendimiento de la Unive
 add_action( 'wp_head', function () {
 	$desc = is_singular() && has_excerpt() ? get_the_excerpt() : ( get_bloginfo( 'description' ) ?: get_theme_mod( 'uleam_meta_desc', ULEAM_META_DESC ) );
 	$desc = wp_strip_all_tags( $desc );
-	$img  = is_singular() && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : ( get_site_icon_url( 512 ) ?: ( has_custom_logo() ? wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'full' ) : '' ) );
+	$img  = is_singular() && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : ( ( get_option( 'site_icon' ) ? get_site_icon_url( 512 ) : '' ) ?: ( has_custom_logo() ? wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'full' ) : '' ) );
 	$url  = is_singular() ? get_permalink() : home_url( '/' );
 	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 	foreach ( array(
