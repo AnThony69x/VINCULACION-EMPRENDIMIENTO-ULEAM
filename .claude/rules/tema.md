@@ -10,13 +10,15 @@ paths:
 ```
 vinculacion-uleam/
 ├── style.css              Solo la cabecera del tema (WordPress la exige). No poner CSS aquí.
-├── functions.php          Soportes del tema, menús, iconos (uleam_icon) y require de inc/*.php
+├── functions.php          Soportes del tema, menús y require de inc/*.php
 ├── header.php / footer.php / page.php / index.php   Plantillas
 ├── inc/
 │   ├── recursos.php       Carga de CSS y JS (módulos en orden)
 │   ├── documentos.php     Documentos PDF: CPT, shortcode [consejo], REST uleam/v1/documentos
 │   ├── horario.php        Shortcode [horario] + sección del Personalizador
 │   ├── organigrama.php    CPT "persona" + taxonomía "area" (color, ícono, orden, estilo) + shortcode [organigrama]
+│   ├── (admin)            admin-guia, personalizar, colores, rol, editor, editor-bloques, patrones, pagina-banner,
+│   │                      iconos, identidad, vista-previa, slide-vista
 │   └── (otros)            accesos, enlaces, equipo, biblioteca, busqueda, chatbot, seo, slide-admin, medios
 └── assets/
     ├── css/NN-nombre.css  Un archivo por componente; NN fija el orden de la cascada
@@ -47,6 +49,9 @@ El administrador debe poder cambiar textos, datos, imágenes y enlaces sin tocar
 - Toda entrada del administrador se sanitiza al guardar y se escapa al imprimir (`esc_html`, `esc_attr`, `esc_url`),
   con nonce y `current_user_can` en los formularios.
 
+## Administración
+Sigue `../.claude/rules/estandar-admin.md` (carpeta Uleam): editor igual a la web, sin código ni nombres que escribir.
+
 ## Diseño (UI)
 - **Colores:** solo la paleta institucional del `README.md`, siempre por variable CSS definida en
   `assets/css/01-base.css` (`--azul`, `--azul-osc`, `--azul-medio`, `--azul-claro`, `--azul-cl`, `--rojo`, `--rojo-osc`,
@@ -54,7 +59,7 @@ El administrador debe poder cambiar textos, datos, imágenes y enlaces sin tocar
   `--grad-azul`). Azules ~80 %, rojos de apoyo ~20 %.
   Nunca rojo sobre azul (ni al revés) como texto/fondo. Un color nuevo se añade como variable, no como hex suelto.
 - **Tipografía:** Montserrat, solo pesos 400 y 600.
-- **Iconos:** SVG de trazo tipo Lucide. En PHP usa `uleam_icon('nombre')` (añade el trazo en `functions.php` si falta);
+- **Iconos:** SVG de trazo tipo Lucide. En PHP usa `uleam_icon('nombre')` (añade trazo y etiqueta en `inc/iconos.php` si falta);
   en CSS, SVG como `mask`/`background` en data URI. **Nunca emojis** como iconos ni en la interfaz.
 - Usa los tokens existentes: `--radio`, `--sombra`, espacios `--e1..--e4` (8/16/24/40 px).
 - Reutiliza componentes de `02-componentes.css` (`.btn`, `.card`, `.icono`, `.tag`, `.chip`, `.kicker`, `.titulo`).

@@ -13,11 +13,12 @@ Responsable de la dirección: Dra.C. Mora Pisco Lilia Lourdes. Contexto general:
   propios de Vinculación en un solo lugar.
 
 ## Estado
-Hecho: tema adaptado, estructura vacía (Inicio, Nosotros, Vinculación, Emprendimiento, Documentos, Contacto),
-secciones de documentos Normativa/Formatos/Informes y área "Dirección".
-Pendiente: requisitos con la dirección, textos, fotos, personal, documentos, preguntas del asistente, confirmar
-horario, ubicación, redes y dominio. Sin repositorio git todavía.
-No existen aún módulos de noticias, eventos, galería ni formulario de contacto.
+Hecho: contenido migrado del sitio anterior, portada y menú estándar, y administración fácil (editor igual a la web,
+colores, favicon, patrones, vistas previas, rol "Editor de la dirección"). Guía para quien edita:
+`GUIA-ADMINISTRADOR.md`.
+Pendiente: confirmación de la dirección (horario, ubicación, redes, dominio, vigencia de normativa), PDF de convenios,
+convenios específicos 2017, formatos que faltan, noticias y publicación.
+No existen módulos de noticias, eventos, galería ni formulario de contacto.
 
 ## Antes de construir
 Sección, módulo, rediseño o cambio de base de datos: pregunta, presenta plan y espera aprobación. Nunca inventes datos
