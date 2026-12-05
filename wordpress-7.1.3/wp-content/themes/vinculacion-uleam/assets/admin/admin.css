@@ -46,3 +46,7 @@
 .dx-varios .dx { max-width: 960px; }
 .dx .description { margin: 8px 0 0; }
 #wpbody-content #dashboard-widgets-wrap #dashboard-widgets #postbox-container-1 { width: 100%; } #wpbody-content #dashboard-widgets-wrap #dashboard-widgets #postbox-container-2, #wpbody-content #dashboard-widgets-wrap #dashboard-widgets #postbox-container-3, #wpbody-content #dashboard-widgets-wrap #dashboard-widgets #postbox-container-4 { display: none; }
+
+/* Controles de los bloques automáticos (panel lateral del editor) */
+.uleam-pestana { border: 1px solid var(--dx-linea); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.components-panel__body .components-button.is-secondary { margin: 0 8px 8px 0; }

@@ -41,7 +41,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 	foreach ( $g[2] as $l => $u ) {
 		$acciones[] = array( 'label' => $l, 'url' => admin_url( $u ), 'variant' => $acciones ? 'secondary' : 'primary' );
 	}
-	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("info",' . wp_json_encode( $g[0] . ': ' . $g[1] . ' No borre el recuadro azul punteado que verá más abajo.' ) . ',{isDismissible:false,actions:' . wp_json_encode( $acciones ) . '});});' );
+	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("info",' . wp_json_encode( $g[0] . ': ' . $g[1] ) . ',{isDismissible:false,actions:' . wp_json_encode( $acciones ) . '});});' );
 } );
 
 // Lista de páginas: sin Autor ni Comentarios (no se usan) y con "Qué muestra" junto al título.

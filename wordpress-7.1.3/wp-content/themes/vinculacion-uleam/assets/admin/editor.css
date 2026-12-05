@@ -8,13 +8,12 @@
 .editor-styles-wrapper .wp-block-post-title { max-width: var(--ancho-pagina); margin: 0 auto; padding-inline: var(--e2); font-family: var(--font-uleam); font-weight: 600; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; color: #fff; }
 .editor-styles-wrapper .wp-block-post-title::placeholder { color: rgba(255, 255, 255, .7); }
 
-/* Bloque de código ([consejo], [horario]…): se presenta como "contenido automático", no como código */
-.editor-styles-wrapper .wp-block-shortcode { position: relative; background: var(--azul-cl); border: 2px dashed var(--azul); border-radius: var(--radio); padding: var(--e3); margin-block: var(--e3); }
-.editor-styles-wrapper .wp-block-shortcode::before { content: "Aquí se muestra contenido automático (documentos, personal u horario). No borre este recuadro; para cambiar su contenido use los botones azules de arriba."; display: block; margin-bottom: var(--e1); color: var(--azul); font-weight: 600; font-size: 14px; }
-.editor-styles-wrapper .wp-block-shortcode .components-placeholder__label { display: none; }
-.editor-styles-wrapper .wp-block-shortcode textarea { min-height: 0; font-size: 12px; color: var(--gris); background: #fff; border: 1px solid var(--linea); }
-.editor-styles-wrapper .wp-block-shortcode .components-placeholder { background: transparent; border: 0; box-shadow: none; padding: 0; min-height: 0; outline: 0; }
-.editor-styles-wrapper .wp-block-shortcode .components-placeholder::before { display: none; }
+/* Bloque "Shortcode" desconocido: recuadro punteado. Los del tema se ven dibujados (assets/admin/bloques.js) */
+.editor-styles-wrapper .wp-block-shortcode:not(.uleam-vista) { background: var(--azul-cl); border: 2px dashed var(--azul); border-radius: var(--radio); padding: var(--e3); margin-block: var(--e3); }
+.editor-styles-wrapper .uleam-vista { position: relative; outline: 1px dashed var(--azul-claro); outline-offset: 4px; margin-block: var(--e2); }
+.editor-styles-wrapper .uleam-vista .uleam-vista-nombre { display: inline-block; margin: 0 0 var(--e1); padding: 2px 12px; border-radius: 99px; background: var(--azul-cl); color: var(--azul); font-size: 12px; font-weight: 600; }
+.editor-styles-wrapper .uleam-vista .pes-panel ~ .pes-panel { display: none; }
+.editor-styles-wrapper .uleam-vista dialog { display: none; }
 
 /* Enlaces a archivos: en la web salen como filas con Ver y Descargar (inc/archivos-lista.php) */
 .editor-styles-wrapper li:has(a[href$=".pdf"], a[href$=".docx"], a[href$=".doc"], a[href$=".xlsx"], a[href$=".xls"], a[href$=".pptx"], a[href$=".zip"], a[href$=".jpg"], a[href$=".png"]) { list-style: none; background: var(--blanco); border: 1px solid var(--linea); border-left: 4px solid var(--azul); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
