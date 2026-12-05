@@ -8,7 +8,9 @@ Parte de la plantilla del sitio de Secretaría General (mismo diseño y administ
 Portada con carrusel y accesos, páginas internas, misión y visión, organigrama y equipo, documentos con buscador y
 visor, horario y contacto, asistente de preguntas frecuentes y búsqueda. Todo se edita en wp-admin.
 
-Por cargar: textos de las páginas, fotos del carrusel, personal, documentos y preguntas frecuentes.
+Contenido copiado del sitio anterior; lo que falte figura como "Contenido pendiente". Es además la base que se copia
+para las demás direcciones (procedimiento: `../.claude/rules/flujo-direccion.md`). Guía para quien edita:
+[`GUIA-ADMINISTRADOR.md`](GUIA-ADMINISTRADOR.md).
 
 ## Arranque
 
