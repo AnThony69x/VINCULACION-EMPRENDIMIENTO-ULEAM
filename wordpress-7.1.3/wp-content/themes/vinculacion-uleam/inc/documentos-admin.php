@@ -94,6 +94,18 @@ add_action( 'add_meta_boxes', function () {
 				<?php echo doc_datalist_periodos(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</section>
 
+			<section class="dx-paso">
+				<h3><span>4</span> Portada (opcional)</h3>
+				<?php $port = (int) get_post_meta( $post->ID, 'portada_id', true ); ?>
+				<input type="hidden" name="portada_id" id="portada_id" value="<?php echo esc_attr( $port ); ?>">
+				<div class="dx-archivo">
+					<span class="dx-nombre" id="portada_vista"><?php echo $port ? wp_get_attachment_image( $port, 'thumbnail' ) : 'Sin imagen de portada'; ?></span>
+					<button type="button" class="button" id="portada_btn">Elegir imagen</button>
+					<button type="button" class="button-link button-link-delete" id="portada_quitar"<?php echo $port ? '' : ' hidden'; ?>>Quitar</button>
+				</div>
+				<p class="description">Miniatura que acompaña al documento en las listas.</p>
+			</section>
+
 			<p class="dx-vista" id="dx-vista" aria-live="polite"></p>
 		</div>
 		<?php
@@ -108,6 +120,8 @@ add_action( 'save_post_documento', function ( $id ) {
 	update_post_meta( $id, 'grupo', sanitize_text_field( wp_unslash( $_POST['grupo'] ?? '' ) ) );
 	update_post_meta( $id, 'pdf_id', absint( $_POST['pdf_id'] ?? 0 ) );
 	update_post_meta( $id, 'pdf_url', esc_url_raw( wp_unslash( $_POST['pdf_url'] ?? '' ) ) );
+	$port = absint( $_POST['portada_id'] ?? 0 );
+	update_post_meta( $id, 'portada_id', wp_attachment_is_image( $port ) ? $port : 0 );
 	$tipo = sanitize_key( $_POST['tipo'] ?? '' );
 	update_post_meta( $id, 'tipo', isset( DOC_TIPOS[ $tipo ] ) ? $tipo : '' );
 	$sec = sanitize_title( wp_unslash( $_POST['seccion'] ?? '' ) );

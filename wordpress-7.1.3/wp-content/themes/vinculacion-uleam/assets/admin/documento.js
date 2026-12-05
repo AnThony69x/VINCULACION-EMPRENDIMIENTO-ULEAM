@@ -86,3 +86,20 @@
     var sp = document.getElementById('spinner'); if (sp) sp.classList.remove('is-active');
   });
 })();
+
+// Portada opcional del documento.
+(function () {
+  var campo = document.getElementById('portada_id');
+  if (!campo) return;
+  var vista = document.getElementById('portada_vista'), quitar = document.getElementById('portada_quitar');
+  function poner(id, url) {
+    campo.value = id; quitar.hidden = !id; vista.textContent = id ? '' : 'Sin imagen de portada';
+    if (id) { var i = document.createElement('img'); i.src = url; i.alt = ''; i.style.maxWidth = '120px'; vista.appendChild(i); }
+  }
+  document.getElementById('portada_btn').addEventListener('click', function () {
+    var m = wp.media({ title: 'Elija la imagen de portada', multiple: false, library: { type: 'image' } });
+    m.on('select', function () { var a = m.state().get('selection').first().toJSON(); poner(a.id, (a.sizes && a.sizes.thumbnail || a).url); });
+    m.open();
+  });
+  quitar.addEventListener('click', function () { poner('', ''); });
+})();

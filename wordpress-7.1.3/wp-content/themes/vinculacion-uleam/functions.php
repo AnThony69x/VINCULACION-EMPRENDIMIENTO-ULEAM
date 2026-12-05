@@ -157,6 +157,8 @@ require get_template_directory() . "/inc/editor.php";
 require get_template_directory() . "/inc/seguridad.php";
 require get_template_directory() . "/inc/host-dinamico.php";
 require get_template_directory() . "/inc/identidad.php";
+require get_template_directory() . "/inc/slide-vista.php";
+require get_template_directory() . "/inc/vista-previa.php";
 require get_template_directory() . "/inc/pagina-banner.php";
 require get_template_directory() . "/inc/patrones.php";
 require get_template_directory() . "/inc/editor-bloques.php";
