@@ -78,6 +78,7 @@ function uleam_tareas() {
 			array( 'Secciones de documentos', 'Crear apartados y elegir su icono', 'edit-tags.php?taxonomy=seccion&post_type=documento', 'folder', 'manage_categories' ),
 		),
 		'Diseño y datos' => array(
+			array( 'Colores del sitio', 'Paletas listas y ajuste', $per( 'uleam_colores' ), 'eye', 'edit_theme_options' ),
 			array( 'Logo y favicon', 'Logo, nombre e icono de la pestaña', $per( 'title_tagline' ), 'star', 'edit_theme_options' ),
 			array( 'Menú del sitio', 'Opciones y submenús de arriba', uleam_menu_admin( 'principal' ), 'menu', 'edit_theme_options' ),
 			array( 'Accesos rápidos', 'Tarjetas de la portada', uleam_menu_admin( 'accesos' ), 'target', 'edit_theme_options' ),

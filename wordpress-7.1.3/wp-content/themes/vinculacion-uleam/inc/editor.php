@@ -26,9 +26,9 @@ add_filter( 'block_editor_settings_all', function ( $s, $ctx ) {
 	$base    = get_template_directory_uri() . '/assets/css/';
 	$portada = ! empty( $ctx->post ) && 'inicio-contenido' === $ctx->post->post_name;
 	foreach ( glob( "$dir/assets/css/*.css" ) as $f ) {
-		$s['styles'][] = array( 'css' => uleam_css_editor( file_get_contents( $f ), $portada ), 'baseURL' => $base . basename( $f ) );
+		$s['styles'][] = array( 'css' => uleam_recolor( uleam_css_editor( file_get_contents( $f ), $portada ) ), 'baseURL' => $base . basename( $f ) );
 	}
-	$s['styles'][] = array( 'css' => uleam_iconos_css() );
+	$s['styles'][] = array( 'css' => uleam_iconos_css() ); // sus trazos van en blanco o negro: no se recolorean
 	$s['styles'][] = array( 'css' => file_get_contents( "$dir/assets/admin/editor.css" ) );
 	if ( $portada ) {
 		$s['styles'][] = array( 'css' => '.editor-styles-wrapper .editor-visual-editor__post-title-wrapper,.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper{display:none}.editor-styles-wrapper .is-root-container{max-width:none;padding:0 5vw 64px}.editor-styles-wrapper .inicio-equipo{margin-inline:-5vw}' );

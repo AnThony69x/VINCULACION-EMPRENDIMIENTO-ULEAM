@@ -32,6 +32,7 @@ add_action( 'customize_register', function ( $c ) {
 // Secciones del panel: id => [título, ayuda]. Las que ya existen (identidad, horario, asistente) se mueven al panel.
 const PER_SECCIONES = array(
 	'title_tagline'  => array( 'Logo, nombre y favicon', 'El favicon es el "Icono del sitio": el dibujo de la pestaña del navegador.' ),
+	'uleam_colores'  => array( 'Colores', 'Elija una paleta. Los colores institucionales son los de siempre.' ),
 	'uleam_contacto' => array( 'Contacto y redes sociales', 'Correo y redes de la barra superior y del pie.' ),
 	'uleam_portada'  => array( 'Portada (carrusel)', 'Las imágenes y textos de cada slide se editan en el menú "Slides del hero".' ),
 	'uleam_pie'      => array( 'Pie de página', 'Los enlaces del pie se arman en Apariencia → Menús → «Enlaces del pie».' ),

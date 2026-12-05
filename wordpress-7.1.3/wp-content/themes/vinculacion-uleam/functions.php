@@ -14,6 +14,7 @@ add_action( 'after_setup_theme', function () {
 
 // Iconos y su selector visual (van primero: otros archivos usan la lista).
 require get_template_directory() . '/inc/iconos.php';
+require get_template_directory() . '/inc/colores.php';
 
 // Datos de contacto y redes: sus controles están en inc/personalizar.php.
 // Cada red: etiqueta, URL por defecto (cuentas oficiales ULEAM) y si sale en la barra superior por defecto. El pie muestra todas las que tengan URL.
