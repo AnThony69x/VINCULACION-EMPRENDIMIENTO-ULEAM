@@ -33,8 +33,12 @@ add_action( 'enqueue_block_editor_assets', function () {
 	if ( ! $s || 'page' !== $s->post_type || ! $p ) {
 		return;
 	}
-	if ( ! ( $g = uleam_guia_de( $p->post_content ) ) ) { // página de texto libre: explica dónde va cada dato del banner
-		wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("info","Escriba el texto debajo del título. El título de la página es el encabezado del banner; su subtítulo está en Extracto y las etiquetas en el panel lateral (icono de la derecha, arriba). Para cambiar algo, haga clic sobre el texto y escriba.",{isDismissible:true});});' );
+	$portada = 'inicio-contenido' === $p->post_name;
+	if ( $portada ) {
+		$g = array( 'Portada', 'Esto es lo que se ve bajo el carrusel. Las imágenes grandes de arriba se editan en Slides.', array( 'Editar el carrusel' => 'edit.php?post_type=slide', 'Editar los accesos' => uleam_menu_admin( 'accesos' ) ) );
+	}
+	if ( ! $portada && ! ( $g = uleam_guia_de( $p->post_content ) ) ) { // página de texto libre: explica dónde va cada dato del banner
+		wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("info","Haga clic sobre cualquier texto y escriba. El subtítulo y las etiquetas se escriben en el banner azul. Para añadir una sección pulse el botón + y elija Patrones → Secciones ULEAM.",{isDismissible:true});});' );
 		return;
 	}
 	$acciones = array();

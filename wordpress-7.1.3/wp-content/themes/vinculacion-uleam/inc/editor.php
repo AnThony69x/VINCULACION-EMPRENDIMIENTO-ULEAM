@@ -31,7 +31,7 @@ add_filter( 'block_editor_settings_all', function ( $s, $ctx ) {
 	$s['styles'][] = array( 'css' => uleam_iconos_css() );
 	$s['styles'][] = array( 'css' => file_get_contents( "$dir/assets/admin/editor.css" ) );
 	if ( $portada ) {
-		$s['styles'][] = array( 'css' => '.editor-styles-wrapper .is-root-container{max-width:none;padding:0 5vw 64px}.editor-styles-wrapper .inicio-equipo{margin-inline:-5vw}' );
+		$s['styles'][] = array( 'css' => '.editor-styles-wrapper .editor-visual-editor__post-title-wrapper,.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper{display:none}.editor-styles-wrapper .is-root-container{max-width:none;padding:0 5vw 64px}.editor-styles-wrapper .inicio-equipo{margin-inline:-5vw}' );
 	}
 	return $s;
 }, 10, 2 );

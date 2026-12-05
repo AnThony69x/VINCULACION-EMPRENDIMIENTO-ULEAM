@@ -116,26 +116,6 @@ add_filter( 'nav_menu_link_attributes', function ( $atts, $item, $args ) {
 	return $atts;
 }, 10, 3 );
 
-// --- Páginas internas: título = h1 del banner, extracto = subtítulo, etiquetas = chips del banner (con ícono fijo). Todo editable. ---
-add_action( 'init', function () {
-	add_post_type_support( 'page', 'excerpt' );
-} );
-
-add_action( 'add_meta_boxes', function () {
-	add_meta_box( 'pagina_etiquetas', 'Etiquetas del banner', function ( $post ) {
-		wp_nonce_field( 'pagina_etiquetas', 'pagina_nonce' );
-		echo '<p><input type="text" name="etiquetas" value="' . esc_attr( get_post_meta( $post->ID, 'etiquetas', true ) ) . '" style="width:100%" placeholder="Una, Dos, Tres"><br><small>Separadas por coma. El subtítulo del banner es el "Extracto" de la página.</small></p>';
-	}, 'page', 'side' );
-} );
-
-add_action( 'save_post_page', function ( $id ) {
-	if ( ! isset( $_POST['pagina_nonce'] ) || ! wp_verify_nonce( $_POST['pagina_nonce'], 'pagina_etiquetas' )
-		|| ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $id ) ) {
-		return;
-	}
-	update_post_meta( $id, 'etiquetas', sanitize_text_field( wp_unslash( $_POST['etiquetas'] ?? '' ) ) );
-} );
-
 // Documentos PDF (miembros, actas y resoluciones).
 // Icono por formato de archivo (PDF, XLS, DOC…), lo usan las listas de documentos, la búsqueda y la biblioteca.
 require get_template_directory() . "/inc/arch.php";
@@ -176,6 +156,8 @@ require get_template_directory() . "/inc/editor.php";
 require get_template_directory() . "/inc/seguridad.php";
 require get_template_directory() . "/inc/host-dinamico.php";
 require get_template_directory() . "/inc/identidad.php";
+require get_template_directory() . "/inc/pagina-banner.php";
+require get_template_directory() . "/inc/patrones.php";
 require get_template_directory() . "/inc/editor-bloques.php";
 require get_template_directory() . "/inc/personalizar.php";
 require get_template_directory() . "/inc/rol.php";

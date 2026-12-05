@@ -22,3 +22,15 @@
 body.editor-styles-wrapper { padding: 0 !important; }
 .editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { margin-top: 0 !important; }
 .editor-styles-wrapper .obj > .wp-block-group__inner-container { position: static; }
+
+/* Subtítulo y etiquetas escritos sobre el propio banner (assets/admin/banner.js) */
+.editor-styles-wrapper .uleam-banner-caja { max-width: var(--ancho-pagina); margin: 0 auto; padding: var(--e1) var(--e2) 0; }
+.editor-styles-wrapper .uleam-banner input { font-family: var(--font-uleam); background: transparent; border: 1px dashed transparent; border-radius: 6px; color: var(--blanco); }
+.editor-styles-wrapper .uleam-banner input::placeholder { color: rgba(255, 255, 255, .65); }
+.editor-styles-wrapper .uleam-banner input:hover, .editor-styles-wrapper .uleam-banner input:focus { border-color: var(--azul-claro); outline: 0; }
+.editor-styles-wrapper .uleam-banner .uleam-sub { width: 100%; font-size: 18px; font-style: italic; padding: 4px 0; margin-bottom: var(--e2); }
+.editor-styles-wrapper .uleam-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.editor-styles-wrapper .uleam-chips label { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 99px; background: rgba(255, 255, 255, .1); }
+.editor-styles-wrapper .uleam-chips label.vacio { border-style: dashed; opacity: .75; }
+.editor-styles-wrapper .uleam-chips svg { width: 15px; height: 15px; fill: none; stroke: var(--azul-claro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.editor-styles-wrapper .uleam-chips input { font-size: 13px; font-weight: 600; }
