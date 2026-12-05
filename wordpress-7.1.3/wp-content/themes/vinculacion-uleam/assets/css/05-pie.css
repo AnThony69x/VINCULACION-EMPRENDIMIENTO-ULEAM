@@ -39,5 +39,5 @@ footer{background:var(--azul-osc);color:#fff;padding:56px 0 22px;border-radius:0
 .pie-redes .ico{width:19px;height:19px}
 .pie-texto{max-width:1400px;margin:var(--e3) auto 0;padding-top:var(--e2);border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:13px;line-height:1.7;opacity:.8;overflow-wrap:break-word}
 @media(max-width:1000px){.pie-g{grid-template-columns:1fr 1fr;gap:var(--e3)}}
-@media(max-width:600px){.pie-sitio{padding:var(--e3) var(--e2)}.pie-g{grid-template-columns:1fr}}
+@media(max-width:600px){.pie-sitio{padding:var(--e3) var(--e2)}.pie-g{grid-template-columns:1fr;gap:var(--e2)}.pie-col h2{margin-bottom:var(--e1)}.pie-enlaces{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--e2)}.pie-enlaces li+li{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.pie-redes a{transition:none}}

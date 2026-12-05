@@ -157,8 +157,10 @@
 .doc-fila .doc-acciones .doc-bajar:hover{background:var(--azul-cl);color:var(--azul);border-color:var(--azul-claro)}
 .doc-fila .doc-ver:hover .ico{animation:none;transform:scale(1.15)}
 @media(max-width:760px){
+  .doc-fila{flex-wrap:wrap}
+  .doc-fila .doc-t{flex:1 1 calc(100% - 60px);min-width:0}
   .doc-fila .btn{margin-left:0}
-  .doc-acciones{margin-left:48px}
+  .doc-fila .doc-acciones{flex:0 0 100%;justify-content:flex-end;margin:0}
 }
 .docs-todo.listo .doc-seccion:not([hidden]){animation:doc-sube .3s ease-out both}
 .docs-todo.listo .doc-fila:not([hidden]){animation:doc-entra .3s ease-out both;animation-delay:calc(var(--i,0) * 18ms)}

@@ -16,7 +16,7 @@ Responsable de la dirección: Dra.C. Mora Pisco Lilia Lourdes. Contexto general:
 Hecho: contenido migrado del sitio anterior, portada y menú estándar, y administración fácil (editor igual a la web,
 colores, favicon, patrones, vistas previas, rol "Editor de la dirección"). Guía para quien edita:
 `GUIA-ADMINISTRADOR.md`.
-Pendiente: solo mejoras visuales y de desarrollo. Contenido e infraestructura no son tarea del equipo
+Desarrollo concluido (incluye la ronda final de mejoras visuales en móvil y escritorio). Contenido e infraestructura no son tarea del equipo
 (`../.claude/rules/limites-del-equipo.md`). Horario estándar 08:00 a 17:00.
 No existen módulos de noticias, eventos, galería ni formulario de contacto.
 

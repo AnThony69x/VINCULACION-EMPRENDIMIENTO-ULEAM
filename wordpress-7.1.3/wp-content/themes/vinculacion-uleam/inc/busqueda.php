@@ -6,6 +6,9 @@
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
 		$q->set( 'post_type', 'page' );
+		if ( $interna = get_page_by_path( 'inicio-contenido' ) ) { // solo alimenta la portada
+			$q->set( 'post__not_in', array( $interna->ID ) );
+		}
 	}
 } );
 

@@ -1,3 +1,13 @@
+// Cada lista plegable de archivos muestra cuántos tiene, como las de proyectos y convenios.
+(function () {
+  document.querySelectorAll('.obj-sec details').forEach(function (d) {
+    var s = d.querySelector('summary'), n = d.querySelectorAll('li.fila-arch:not(.pendiente)').length, p = d.querySelectorAll('li.fila-arch.pendiente').length;
+    if (!s || s.querySelector('em') || !(n + p)) return;
+    var e = document.createElement('em');
+    e.textContent = n ? n + (n === 1 ? ' archivo' : ' archivos') : 'Pendiente';
+    s.appendChild(e);
+  });
+})();
 // Buscador de las listas de proyectos por año (.proyectos): filtra al escribir y abre los años con coincidencias.
 (function () {
   var sec = document.querySelector('.proyectos');

@@ -115,6 +115,14 @@
       .catch(function (j) { esp.textContent = (j && j.message) || cb.dataset.error; gesto('error', 2500); })
       .then(function () { setTimeout(function () { poner('bot', '', datos.dataset.mas); sugerir(); }, 500); });
   });
+  // Móvil: al bajar leyendo, el botón se aparta; vuelve al subir o al llegar arriba (CSS en 23-chatbot).
+  var antes = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - antes) < 12) return;
+    cb.classList.toggle('cb-apartado', y > antes && y > 200 && panel.hidden);
+    antes = y;
+  }, { passive: true });
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], est = null;
   try {
     if (nav && nav.type === 'reload') sessionStorage.removeItem(CLAVE);

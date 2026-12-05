@@ -5,4 +5,11 @@
 .pes-panel[hidden]{display:none}
 .pes-panel{padding:0;scroll-margin-top:120px}
 .pes-panel>.obj-sec:last-child{margin-bottom:0}
-@media(max-width:760px){.pes .pes-tabs{grid-template-columns:1fr;gap:8px}}
+/* Móvil: pestañas de páginas y de documentos en una sola fila que se desliza, sin ocupar toda la pantalla */
+@media(max-width:760px){
+  .pes .pes-tabs,.doc-tabs.doc-tabs{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px 2px 6px}
+  .pes .pes-tabs [role=tab],.doc-tabs.doc-tabs [role=tab]{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;min-height:48px;padding:8px 14px;scroll-snap-align:start;white-space:nowrap}
+  .pes-tabs .doc-tab-num,.doc-tabs .doc-tab-num,.pes .pes-tabs .doc-tab-txt small,.doc-tabs .doc-tab-txt small{display:none}
+  .pes-tabs .icono,.doc-tabs .icono{width:30px;height:30px;border-radius:9px;flex:none}
+  .pes-tabs .icono .ico,.doc-tabs .icono .ico{width:17px;height:17px}
+}

@@ -6,6 +6,8 @@
   var paneles = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
   var ver = function (i) {
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; paneles[k].hidden = k !== i; });
+    var fila = tabs[i].parentNode; // en móvil las pestañas se deslizan: la elegida queda a la vista
+    fila.scrollLeft = tabs[i].offsetLeft - fila.offsetLeft - 8;
   };
   var delHash = function () { var h = location.hash.slice(1); for (var i = 0; i < paneles.length; i++) if (paneles[i].id === h) return i; return -1; };
   tabs.forEach(function (t, i) {
