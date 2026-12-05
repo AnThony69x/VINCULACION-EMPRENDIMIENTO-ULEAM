@@ -26,24 +26,6 @@ function uleam_guia_de( $contenido ) {
 	return null;
 }
 
-// El editor muestra la página con el aspecto real del sitio (tipografía, colores y tarjetas).
-add_action( 'after_setup_theme', function () {
-	add_theme_support( 'editor-styles' );
-	add_editor_style( array( 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap', 'assets/css/07-mision-vision.css', 'assets/admin/editor.css' ) );
-} );
-// Variables de color y espacios: se toman de 01-base.css para no duplicar la paleta.
-add_filter( 'block_editor_settings_all', function ( $s ) {
-	preg_match_all( '/:root\{[^}]*\}/', (string) file_get_contents( get_template_directory() . '/assets/css/01-base.css' ), $m );
-	$s['styles'][] = array( 'css' => implode( '', $m[0] ) );
-	return $s;
-} );
-add_action( 'enqueue_block_editor_assets', function () {
-	$f = get_template_directory() . '/assets/admin/admin.css';
-	wp_enqueue_style( 'uleam-admin', get_template_directory_uri() . '/assets/admin/admin.css', array(), filemtime( $f ) );
-	// Sin la guía de bienvenida en inglés/ventana emergente al abrir el editor.
-	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){wp.data.dispatch("core/preferences").set("core/edit-post","welcomeGuide",false);});' );
-} );
-
 // Aviso dentro del editor: aparece arriba, con botones, en lugar de dejar al usuario frente a "[consejo]".
 add_action( 'enqueue_block_editor_assets', function () {
 	$s = get_current_screen();

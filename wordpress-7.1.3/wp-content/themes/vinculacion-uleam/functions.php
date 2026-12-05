@@ -220,6 +220,7 @@ require get_template_directory() . "/inc/organigrama.php";
 require get_template_directory() . "/inc/medios.php";
 require get_template_directory() . "/inc/documentos-admin.php";
 require get_template_directory() . "/inc/admin-guia.php";
+require get_template_directory() . "/inc/editor.php";
 require get_template_directory() . "/inc/seguridad.php";
 require get_template_directory() . "/inc/host-dinamico.php";
 require get_template_directory() . "/inc/identidad.php";
