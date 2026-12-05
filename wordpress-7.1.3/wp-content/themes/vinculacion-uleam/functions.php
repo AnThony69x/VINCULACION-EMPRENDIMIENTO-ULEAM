@@ -224,3 +224,4 @@ require get_template_directory() . "/inc/seguridad.php";
 require get_template_directory() . "/inc/host-dinamico.php";
 require get_template_directory() . "/inc/identidad.php";
 require get_template_directory() . "/inc/personalizar.php";
+require get_template_directory() . "/inc/rol.php";
